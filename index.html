@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f1ece2">
   <title>مِرقاة | بنك الاختبارات</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D9%85%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c5e4b'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='bold' text-anchor='middle' fill='%23f8f5ee' font-family='Tahoma'%3E%D9%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -17,8 +18,11 @@
       <span><strong>مِرقاة</strong><small>بنك الاختبارات</small></span>
     </a>
     <nav class="header-actions" aria-label="أدوات">
-      <button class="ghost-btn" id="historyBtn" type="button">سجلّي</button>
-      <button class="ghost-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button>
+      <button class="ghost-btn" id="historyBtn" type="button" aria-label="سجلّي"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>سجلّي</span></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+        <svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -31,23 +35,22 @@
       </div>
 
       <div id="bankPane" class="home-pane">
-      <div class="hero">
+      <section class="hero" aria-labelledby="heroTitle">
         <div class="hero-copy">
-          <p class="eyebrow">تدرّب بذكاء، لا بالحفظ الأعمى</p>
-          <h1 id="heroTitle">اختبر نفسك في <span class="ink-accent">الفيزياء</span></h1>
+          <p class="hero-kicker" id="heroKicker"></p>
+          <h1 id="heroTitle">اختبر نفسك في <span class="hero-accent">الفيزياء</span></h1>
           <p class="lede" id="heroDesc"></p>
           <div class="hero-stats" id="heroStats" aria-label="ملخص البنك"></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <div class="art-card">
-            <span class="art-tag">سؤال اليوم</span>
-            <p class="art-q">ما العلاقة بين مقدار القوة المؤثرة وشدة المجال المغناطيسي؟</p>
-            <div class="art-options"><i>أ</i><i>ب</i><i class="pick">ج</i><i>د</i></div>
+          <div class="hero-actions">
+            <button type="button" class="primary-btn" id="heroStart">ابدأ الجلسة</button>
+            <button type="button" class="hero-link" id="heroLaws">استعرض القوانين</button>
           </div>
         </div>
-      </div>
+        <div class="hero-board">
+          <div id="heroPreview" class="hero-preview"></div>
+        </div>
+        <div class="hero-tray" aria-hidden="true"><span class="stick stick-a"></span><span class="stick stick-b"></span></div>
+      </section>
 
       <div class="home-grid">
         <section class="panel setup-panel" aria-labelledby="setupTitle">
@@ -56,16 +59,16 @@
               <p class="eyebrow">إعداد الجلسة</p>
               <h2 id="setupTitle">اختر شكل الاختبار</h2>
             </div>
-            <span class="pill" id="availablePill"></span>
+            <span class="pill soft" id="availablePill"></span>
           </div>
 
           <div class="mode-switch" role="tablist" aria-label="نوع الجلسة">
             <button type="button" role="tab" class="mode-btn active" id="modePractice" aria-selected="true" data-mode="practice">
-              <span class="mode-icon">◎</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span><strong>وضع التدريب</strong><small>تصحيح فوري بعد كل سؤال</small></span>
             </button>
             <button type="button" role="tab" class="mode-btn" id="modeExam" aria-selected="false" data-mode="exam">
-              <span class="mode-icon">◷</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></svg>
               <span><strong>اختبار موقوت</strong><small>المراجعة والنتيجة بعد التسليم</small></span>
             </button>
           </div>
@@ -92,8 +95,8 @@
 
           <label class="check-row"><input type="checkbox" id="shuffleQuestions" checked><span><strong>ترتيب عشوائي للأسئلة</strong><small>يمنع حفظ ترتيب الصفحات</small></span></label>
 
-          <button type="button" class="primary-btn big" id="startBtn">ابدأ الجلسة <span aria-hidden="true">←</span></button>
-          <p class="fine-print">الإجابات تظهر فقط في التدريب بعد الاختيار، أو في الاختبار بعد التسليم. لا يُرسل أي شيء إلى الإنترنت.</p>
+          <button type="button" class="primary-btn big" id="startBtn"><span>ابدأ الجلسة</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <p class="fine-print">تظهر الإجابة في التدريب بعد الاختيار، وفي الاختبار الموقوت بعد التسليم. لا يُرسل أي شيء إلى الإنترنت.</p>
         </section>
 
         <aside class="side-column">
@@ -107,9 +110,8 @@
             <div class="recent-list" id="recentList"></div>
           </section>
           <section class="panel tip-panel">
-            <span class="tip-mark">✦</span>
-            <h3>نصيحة قبل البدء</h3>
-            <p>الأسئلة والاختيارات صور من الملخص الأصلي، لذلك اقرأ الصورة جيدًا ثم اختر الحرف المقابل. يمكنك تكبير الصورة بالنقر عليها أثناء الاختبار.</p>
+            <div class="tip-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v1h6v-1c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg><h3>قبل البدء</h3></div>
+            <p>أسئلة البنك صور من الملخص الأصلي. اقرأ الصورة ثم اختر الحرف المقابل، ويمكنك تكبيرها بالنقر.</p>
           </section>
           <section class="panel subjects-panel" aria-labelledby="subjectsTitle">
             <h3 id="subjectsTitle">المواد المتاحة</h3>
@@ -122,16 +124,16 @@
 
       <!-- ============ LAWS ============ -->
       <section id="lawsPane" class="home-pane" hidden aria-label="قوانين الفيزياء">
-        <div class="laws-hero panel">
-          <div>
-            <p class="eyebrow">قوانين الفيزياء · الفيزياء 3-1</p>
-            <h1>القوانين الثمانية في <span class="ink-accent">الفيزياء</span></h1>
-            <p class="lede">القوانين الثمانية المستخرجة من ورقتك، معروضة بصيغ رياضية واضحة ومتحقَّق منها وفق كتاب الفيزياء 3-1 (طبعة 1448/2026)، ومع كل قانون خمسة أسئلة تدريب نصية.</p>
-            <div class="hero-stats" id="lawHeroStats"></div>
+        <div class="laws-head">
+          <div class="laws-head-copy">
+            <p class="eyebrow">الفيزياء 3-1 · كتاب 1448</p>
+            <h1 class="section-title">قوانين الفيزياء</h1>
+            <p class="lede">ثمانية قوانين من كتاب الفيزياء 3-1 (طبعة 1448) بصيغها الرياضية وحدودها، ومع كل قانون خمسة أسئلة تدريب نصية بحلول مختصرة.</p>
+            <div class="hero-stats hero-stats-paper" id="lawHeroStats"></div>
           </div>
           <div class="laws-hero-actions">
-            <button type="button" class="primary-btn big" id="startAllLawsBtn">تدريب شامل على القوانين <span id="allLawsCount">(40 سؤالًا)</span></button>
-            <p class="fine-print">تصحيح فوري بعد كل سؤال · حل مختصر (القانون + التعويض + الناتج) · سجل منفصل باسم «قوانين الفيزياء»</p>
+            <button type="button" class="primary-btn big" id="startAllLawsBtn"><span>تدريب شامل على القوانين</span> <span id="allLawsCount">(40 سؤالًا)</span></button>
+            <p class="fine-print">تصحيح فوري بعد كل سؤال. الحل المختصر يعرض القانون ثم التعويض ثم الناتج. سجل جلسات القوانين منفصل باسم «قوانين الفيزياء».</p>
           </div>
         </div>
 
@@ -146,11 +148,14 @@
       <div class="quiz-top">
         <div class="quiz-meta">
           <button type="button" class="ghost-btn" id="quitQuiz">خروج</button>
-          <span class="pill" id="quizModePill">تدريب</span>
-          <span class="quiz-counter"><b id="qCurrent">1</b> / <span id="qTotal">20</span></span>
+          <span class="pill soft" id="quizModePill">تدريب</span>
+          <span class="quiz-counter"><b id="qCurrent">1</b><span class="qc-sep">/</span><span id="qTotal">20</span></span>
         </div>
-        <div class="timer" id="timerBox" aria-live="off"><span class="timer-dot"></span><span id="timerText">30:00</span></div>
-        <button type="button" class="bookmark-btn" id="bookmarkBtn" aria-pressed="false">☆ حفظ السؤال</button>
+        <div class="timer" id="timerBox" aria-live="off"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timerText">30:00</span></div>
+        <button type="button" class="bookmark-btn" id="bookmarkBtn" aria-pressed="false">
+          <svg class="ico ico-bookmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="bookmarkLabel">حفظ السؤال</span>
+        </button>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
@@ -158,7 +163,7 @@
         <div class="question-card" id="questionCard">
           <div class="question-head">
             <p class="eyebrow" id="questionTopic"></p>
-            <span class="pill soft" id="questionOrigin"></span>
+            <span class="page-tab" id="questionOrigin"></span>
           </div>
           <div class="question-text" id="questionText" hidden></div>
           <figure class="question-figure" id="questionFigure">
@@ -171,8 +176,8 @@
             <div class="feedback" id="feedback" hidden role="status"></div>
           </div>
           <div class="question-actions">
-            <button type="button" class="ghost-btn" id="prevBtn">→ السابق</button>
-            <button type="button" class="primary-btn" id="nextBtn">السؤال التالي ←</button>
+            <button type="button" class="ghost-btn" id="prevBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>السابق</span></button>
+            <button type="button" class="primary-btn" id="nextBtn"><span>السؤال التالي</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
             <button type="button" class="primary-btn" id="submitBtn" hidden>تسليم الاختبار</button>
           </div>
         </div>
@@ -192,10 +197,10 @@
     <!-- ============ RESULT ============ -->
     <section id="resultView" class="view" hidden>
       <div class="result-hero panel">
-        <div class="score-ring" id="scoreRing"><span id="scorePct">0%</span><small>النتيجة</small></div>
+        <div class="score-ring" id="scoreRing" role="img" aria-label="النتيجة"><span id="scorePct">0%</span><small>النتيجة</small></div>
         <div class="result-copy">
           <p class="eyebrow" id="resultEyebrow">انتهت الجلسة</p>
-          <h1 id="resultTitle">أحسنت، نتيجة جيدة</h1>
+          <h1 id="resultTitle">نتيجة الجلسة</h1>
           <p id="resultSummary"></p>
           <div class="result-stats">
             <div><b id="resCorrect">0</b><span>صحيحة</span></div>
@@ -224,12 +229,12 @@
   </main>
 
   <footer class="site-footer">
-    <p>مِرقاة — أداة محلية للمراجعة. المصدر الحالي: <span id="footerSource">ملخص الفيزياء</span>.</p>
+    <p>مِرقاة — أداة مراجعة محلية. المصدر الحالي: <span id="footerSource">ملخص الفيزياء</span>.</p>
   </footer>
 
   <!-- lightbox -->
   <dialog id="lightbox" class="lightbox" aria-label="عرض الصورة مكبرة">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <img id="lightboxImg" src="" alt="عرض مكبّر للسؤال">
   </dialog>
 
@@ -245,7 +250,7 @@
 
   <!-- history -->
   <dialog id="historyDialog" class="history-dialog">
-    <div class="dialog-head"><div><p class="eyebrow">سجلّ الجلسات</p><h3>تقدّمك مع الوقت</h3></div><button type="button" class="icon-btn" id="historyClose" aria-label="إغلاق">×</button></div>
+    <div class="dialog-head"><div><p class="eyebrow">سجل الجلسات</p><h3>تقدّمك مع الوقت</h3></div><button type="button" class="icon-btn" id="historyClose" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div id="historyBody"></div>
     <div class="dialog-actions between"><button type="button" class="link-btn" id="clearHistory">مسح السجل</button><span class="fine-print">يُحفظ السجل في متصفح هذا الجهاز فقط.</span></div>
   </dialog>
