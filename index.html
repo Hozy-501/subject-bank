@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0f766e">
   <title>مِرقاة | بنك الاختبارات</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D9%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -24,6 +25,12 @@
   <main id="main">
     <!-- ============ HOME ============ -->
     <section id="homeView" class="view">
+      <div id="subjectTabs" class="subject-tabs" role="tablist" aria-label="أقسام الفيزياء" hidden>
+        <button type="button" role="tab" class="active" data-home-tab="bank" aria-selected="true">بنك الأسئلة <small>161 سؤالًا</small></button>
+        <button type="button" role="tab" data-home-tab="laws" aria-selected="false">القوانين <small>8 قوانين · 40 سؤالًا</small></button>
+      </div>
+
+      <div id="bankPane" class="home-pane">
       <div class="hero">
         <div class="hero-copy">
           <p class="eyebrow">تدرّب بذكاء، لا بالحفظ الأعمى</p>
@@ -111,6 +118,27 @@
           </section>
         </aside>
       </div>
+      </div>
+
+      <!-- ============ LAWS ============ -->
+      <section id="lawsPane" class="home-pane" hidden aria-label="قوانين الفيزياء">
+        <div class="laws-hero panel">
+          <div>
+            <p class="eyebrow">قوانين الفيزياء · الفيزياء 3-1</p>
+            <h1>القوانين الثمانية في <span class="ink-accent">الفيزياء</span></h1>
+            <p class="lede">القوانين الثمانية المستخرجة من ورقتك، معروضة بصيغ رياضية واضحة ومتحقَّق منها وفق كتاب الفيزياء 3-1 (طبعة 1448/2026)، ومع كل قانون خمسة أسئلة تدريب نصية.</p>
+            <div class="hero-stats" id="lawHeroStats"></div>
+          </div>
+          <div class="laws-hero-actions">
+            <button type="button" class="primary-btn big" id="startAllLawsBtn">تدريب شامل على القوانين <span id="allLawsCount">(40 سؤالًا)</span></button>
+            <p class="fine-print">تصحيح فوري بعد كل سؤال · حل مختصر (القانون + التعويض + الناتج) · سجل منفصل باسم «قوانين الفيزياء»</p>
+          </div>
+        </div>
+
+        <div class="law-stats-panel panel" id="lawStats"></div>
+        <div id="lawsGrid" class="laws-grid"></div>
+        <p class="laws-source" id="lawsSource"></p>
+      </section>
     </section>
 
     <!-- ============ QUIZ ============ -->
@@ -132,10 +160,11 @@
             <p class="eyebrow" id="questionTopic"></p>
             <span class="pill soft" id="questionOrigin"></span>
           </div>
+          <div class="question-text" id="questionText" hidden></div>
           <figure class="question-figure" id="questionFigure">
             <img id="questionImage" src="" alt="نص السؤال والاختيارات" loading="eager">
           </figure>
-          <p class="zoom-hint">اضغط على الصورة لتكبيرها</p>
+          <p class="zoom-hint" id="zoomHint">اضغط على الصورة لتكبيرها</p>
           <div class="answer-zone">
             <p class="answer-label" id="answerLabel">اختر الإجابة الصحيحة</p>
             <div class="choice-buttons" id="choiceButtons" role="group" aria-labelledby="answerLabel"></div>
@@ -221,7 +250,9 @@
     <div class="dialog-actions between"><button type="button" class="link-btn" id="clearHistory">مسح السجل</button><span class="fine-print">يُحفظ السجل في متصفح هذا الجهاز فقط.</span></div>
   </dialog>
 
+  <script src="vendor/katex/katex.min.js"></script>
   <script src="js/subjects-data.js"></script>
+  <script src="js/laws-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

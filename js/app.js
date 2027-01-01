@@ -6,7 +6,17 @@
   'use strict';
 
   var BANK = (window.SUBJECT_BANK && Array.isArray(window.SUBJECT_BANK.subjects)) ? window.SUBJECT_BANK : { subjects: [] };
+  var LAW_BANK = (window.PHYSICS_LAWS && Array.isArray(window.PHYSICS_LAWS.laws)) ? window.PHYSICS_LAWS : { laws: [], questions: [], source: {} };
+  if (LAW_BANK.laws.length) {
+    BANK.subjects.forEach(function (s) {
+      if (s.id === (LAW_BANK.subjectId || 'physics')) {
+        s.laws = LAW_BANK.laws;
+        s.lawQuestions = LAW_BANK.questions || [];
+      }
+    });
+  }
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز'];
+  var SOL_TAGS = ['القانون', 'التعويض', 'الناتج'];
   var KEYS = {
     settings: 'mirqah:settings',
     history: 'mirqah:history',
@@ -67,6 +77,7 @@
     reviewFilter: 'all',
     history: load(KEYS.history, []),
     bookmarks: {},
+    homeTab: 'bank',
     confirmCb: null
   };
   if (!Array.isArray(state.history)) state.history = [];
@@ -95,6 +106,55 @@
     save(KEYS.bookmarks, state.bookmarks);
     return !!o[qid];
   }
+  function hasLaws(subj) { return !!(subj && subj.laws && subj.laws.length); }
+  function lawById(subj, id) {
+    if (!hasLaws(subj)) return null;
+    for (var i = 0; i < subj.laws.length; i++) if (subj.laws[i].id === id) return subj.laws[i];
+    return null;
+  }
+  function lawTitle(subj, id) { var l = lawById(subj, id); return l ? l.name : 'قانون'; }
+
+  /* ---------- رسم الصيغ الرياضية (KaTeX محلي) ---------- */
+  function renderMath(tex, display) {
+    if (window.katex && window.katex.renderToString) {
+      try {
+        return window.katex.renderToString(String(tex == null ? '' : tex), {
+          displayMode: !!display,
+          throwOnError: false,
+          strict: 'ignore',
+          trust: false
+        });
+      } catch (e) {}
+    }
+    return '<span class="math-fallback">' + esc(tex) + '</span>';
+  }
+  function renderRich(text) {
+    var s = String(text == null ? '' : text);
+    var out = '', last = 0, m;
+    var re = /\$([^$]+)\$/g;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index)) + '<span class="math-inline" dir="ltr">' + renderMath(m[1], false) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(s.slice(last));
+    return out;
+  }
+  function isMathText(q) { return !!(q && (q.prompt || q.options)); }
+  function optionCount(q) {
+    if (isMathText(q)) return Math.max(2, Math.min((q.options || []).length, LETTERS.length));
+    return Math.max(2, Math.min(q.choices || 4, LETTERS.length));
+  }
+  function questionTopicTitle(subj, q) {
+    if (q.lawId) return lawTitle(subj, q.lawId);
+    return topicTitle(subj, q.topic);
+  }
+  function renderSolution(q) {
+    if (!q || !q.solution || !q.solution.length) return '';
+    var steps = q.solution.map(function (line, i) {
+      return '<div class="solution-step"><span class="sol-tag">' + (SOL_TAGS[i] || 'خطوة') + '</span><span>' + renderRich(line) + '</span></div>';
+    }).join('');
+    return '<div class="solution" aria-label="الحل المختصر"><p class="solution-title">الحل المختصر</p>' + steps + '</div>';
+  }
 
   /* ---------- الإعدادات المحفوظة ---------- */
   function loadSettings() {
@@ -109,6 +169,7 @@
     state.shuffle = s.shuffle !== false;
     state.countAll = s.countAll === true;
     state.count = clampInt(s.count, 1, 500, 20);
+    state.homeTab = s.homeTab === 'laws' ? 'laws' : 'bank';
     state.selectedTopics = {};
     if (subj) {
       var validIds = subj.topics.map(function (t) { return t.id; });
@@ -126,6 +187,7 @@
       countAll: state.countAll,
       minutes: state.minutes,
       shuffle: state.shuffle,
+      homeTab: state.homeTab,
       topicsBySubject: state.selectedTopics
     });
   }
@@ -172,6 +234,7 @@
   function renderHome() {
     var subj = state.subject;
     if (!subj) return;
+    if (!hasLaws(subj)) state.homeTab = 'bank';
     $('heroTitle').innerHTML = 'اختبر نفسك في <span class="ink-accent">' + esc(subj.title) + '</span>';
     $('heroDesc').textContent = subj.description || '';
     var topicCount = subj.topics.length;
@@ -245,6 +308,8 @@
     $('subjectList').innerHTML = sl;
 
     renderStats();
+    renderLaws();
+    syncHomeTabs();
   }
 
   function syncCounters() {
@@ -277,8 +342,8 @@
   function renderStats() {
     var subj = state.subject;
     var all = state.history;
-    var subjHist = all.filter(function (h) { return h.subjectId === (subj && subj.id); });
-    $('statAttempts').textContent = all.length;
+    var subjHist = all.filter(function (h) { return h.subjectId === (subj && subj.id) && h.track !== 'laws'; });
+    $('statAttempts').textContent = subjHist.length;
     var best = null;
     subjHist.forEach(function (h) { if (best === null || h.pct > best) best = h.pct; });
     $('statBest').textContent = best === null ? '—' : best + '%';
@@ -298,6 +363,112 @@
     }
   }
 
+  /* ---------- قسم القوانين ---------- */
+  function syncHomeTabs() {
+    var subj = state.subject;
+    var tabs = $('subjectTabs'), bank = $('bankPane'), laws = $('lawsPane');
+    if (!tabs || !bank || !laws) return;
+    var has = hasLaws(subj);
+    tabs.hidden = !has;
+    if (!has) state.homeTab = 'bank';
+    var showLaws = has && state.homeTab === 'laws';
+    bank.hidden = showLaws;
+    laws.hidden = !showLaws;
+    var bankTab = tabs.querySelector('[data-home-tab="bank"]');
+    var lawsTab = tabs.querySelector('[data-home-tab="laws"]');
+    if (bankTab && subj) {
+      var bsm = bankTab.querySelector('small');
+      if (bsm) bsm.textContent = subj.questions.length + ' سؤالًا';
+    }
+    if (lawsTab && has) {
+      var lsm = lawsTab.querySelector('small');
+      if (lsm) lsm.textContent = subj.laws.length + ' قوانين · ' + (subj.lawQuestions || []).length + ' سؤالًا';
+    }
+    Array.prototype.forEach.call(tabs.querySelectorAll('[data-home-tab]'), function (b) {
+      var on = b.getAttribute('data-home-tab') === (showLaws ? 'laws' : 'bank');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderLawStats() {
+    var subj = state.subject;
+    if (!hasLaws(subj)) return;
+    var box = $('lawStats');
+    if (!box) return;
+    var hist = state.history.filter(function (h) { return h.track === 'laws' && h.subjectId === subj.id; });
+    var best = null;
+    hist.forEach(function (h) { if (best === null || h.pct > best) best = h.pct; });
+    var valid = {};
+    (subj.lawQuestions || []).forEach(function (q) { valid[q.id] = 1; });
+    var bs = bookmarkSet(subj.id);
+    var bc = Object.keys(bs).filter(function (k) { return valid[k]; }).length;
+    var recent = '';
+    if (!hist.length) {
+      recent = '<div class="law-recent-empty">لا توجد جلسات قوانين بعد — ابدأ التدريب على أي قانون.</div>';
+    } else {
+      recent = hist.slice(0, 2).map(function (h) {
+        return '<div class="law-recent-item"><span><b>' + h.pct + '%</b> · ' + esc(h.scopeTitle || 'تدريب شامل') +
+          ' <small>(' + h.correct + '/' + h.total + ')</small></span><small>' + fmtDate(h.ts) + '</small></div>';
+      }).join('');
+    }
+    box.innerHTML =
+      '<div class="law-stat-tiles">' +
+        '<div class="law-stat-tile"><b>' + hist.length + '</b><small>جلسة قوانين</small></div>' +
+        '<div class="law-stat-tile"><b>' + (best === null ? '—' : best + '%') + '</b><small>أفضل نتيجة</small></div>' +
+        '<div class="law-stat-tile"><b>' + bc + '</b><small>أسئلة محفوظة</small></div>' +
+      '</div>' +
+      '<div class="law-recent"><span class="law-recent-title">آخر جلسات القوانين</span>' + recent + '</div>';
+  }
+
+  function renderLaws() {
+    var subj = state.subject;
+    if (!hasLaws(subj)) return;
+    var laws = subj.laws;
+    var qs = subj.lawQuestions || [];
+    var source = LAW_BANK.source || {};
+    var stats = $('lawHeroStats');
+    if (stats) {
+      stats.innerHTML =
+        '<div class="hero-stat"><b>' + laws.length + '</b><span>قوانين</span></div>' +
+        '<div class="hero-stat"><b>' + qs.length + '</b><span>سؤال تدريب</span></div>' +
+        '<div class="hero-stat"><b>5</b><span>أسئلة لكل قانون</span></div>';
+    }
+    var countEl = $('allLawsCount');
+    if (countEl) countEl.textContent = '(' + qs.length + ' سؤالًا)';
+    var src = $('lawsSource');
+    if (src) {
+      src.innerHTML = 'المصدر: <strong>' + esc(source.label || 'كتاب الفيزياء 3-1') + '</strong> — ' +
+        esc(source.note || 'تم التحقق من الصيغ وأرقام الصفحات وفق الكتاب الرسمي.');
+    }
+    var html = '';
+    laws.forEach(function (law, idx) {
+      var count = qs.filter(function (q) { return q.lawId === law.id; }).length;
+      var syms = (law.symbols || []).map(function (s) {
+        return '<li><span class="law-sym">' + renderMath(s.sym, false) + '</span><span>' +
+          renderRich(s.desc) + (s.unit ? ' <em>(' + esc(s.unit) + ')</em>' : '') + '</span></li>';
+      }).join('');
+      html += '<article class="law-card" data-law="' + esc(law.id) + '">' +
+        '<div class="law-card-head">' +
+          '<div class="law-title-wrap"><span class="law-index" aria-hidden="true">' + (idx + 1) + '</span>' +
+            '<div><h3>' + esc(law.name) + '</h3><span class="law-chapter">' + esc(law.chapter) + '</span></div>' +
+          '</div>' +
+          '<span class="law-page" title="صفحة الكتاب" aria-label="صفحة الكتاب ' + esc(String(law.page)) + '"><small>ص</small>' + esc(String(law.page)) + '</span>' +
+        '</div>' +
+        '<div class="law-formula" dir="ltr">' + renderMath(law.formula, true) + '</div>' +
+        '<ul class="law-symbols">' + syms + '</ul>' +
+        (law.note ? '<p class="law-note">' + renderRich(law.note) + '</p>' : '') +
+        '<div class="law-card-foot">' +
+          '<span class="law-meta"><span class="verified">✓ متحقَّق من كتاب 1448</span> · ' + count + ' أسئلة</span>' +
+          '<button type="button" class="primary-btn law-start-btn" data-law-start="' + esc(law.id) + '">تدرّب على هذا القانون</button>' +
+        '</div>' +
+      '</article>';
+    });
+    var grid = $('lawsGrid');
+    if (grid) grid.innerHTML = html;
+    renderLawStats();
+  }
+
   /* ---------- بدء الجلسة ---------- */
   function filterQuestions() {
     var list = availableQuestions();
@@ -307,16 +478,23 @@
     return list.slice(0, Math.max(0, n));
   }
 
-  function startQuiz(questions, modeOverride) {
+  function startQuiz(questions, modeOverride, ctx) {
     var subj = state.subject;
     if (!subj || !questions.length) return;
     var mode = modeOverride || state.mode;
     var items = questions.map(function (q) {
       return { q: q, chosen: null, marked: isBookmarked(subj.id, q.id), correct: null };
     });
+    var track = (ctx && ctx.track === 'laws') ? 'laws' : 'bank';
+    var scope = (track === 'laws' && ctx && ctx.scope) ? ctx.scope : null;
+    var scopeTitle = (track === 'laws' && ctx && ctx.scopeTitle) ? ctx.scopeTitle : null;
     state.quiz = {
       subjectId: subj.id,
       subject: subj,
+      track: track,
+      scope: scope,
+      scopeTitle: scopeTitle,
+      title: track === 'laws' ? ('قوانين الفيزياء · ' + (scopeTitle || 'تدريب شامل')) : subj.title,
       mode: mode,
       items: items,
       idx: 0,
@@ -330,6 +508,23 @@
     showView('quizView');
     renderQuestion();
     startTimer();
+  }
+
+  function startLawQuiz(scope) {
+    var subj = state.subject;
+    if (!hasLaws(subj)) return;
+    var qs;
+    if (scope === 'all') qs = shuffleArr(subj.lawQuestions || []);
+    else qs = (subj.lawQuestions || []).filter(function (q) { return q.lawId === scope; });
+    if (!qs.length) return;
+    var law = scope === 'all' ? null : lawById(subj, scope);
+    state.homeTab = 'laws';
+    saveSettings();
+    startQuiz(qs, 'practice', {
+      track: 'laws',
+      scope: scope,
+      scopeTitle: law ? law.name : 'تدريب شامل'
+    });
   }
 
   function startTimer() {
@@ -381,14 +576,23 @@
     $('qTotal').textContent = total;
     $('progressFill').style.width = (((quiz.idx + 1) / total) * 100) + '%';
 
-    var tTitle = topicTitle(subj, q.topic);
-    var uTitle = unitOfTopic(subj, q.topic);
+    var tTitle = questionTopicTitle(subj, q);
+    var uTitle = q.lawId ? 'قوانين الفيزياء' : unitOfTopic(subj, q.topic);
     $('questionTopic').textContent = uTitle ? (tTitle + ' · ' + uTitle) : tTitle;
-    $('questionOrigin').textContent = 'الملخص · صفحة ' + q.page;
+    $('questionOrigin').textContent = (q.lawId ? 'كتاب 1448 · صفحة ' : 'الملخص · صفحة ') + q.page;
 
-    var img = $('questionImage');
-    img.src = q.image;
-    img.alt = 'السؤال ' + (quiz.idx + 1) + ' — ' + tTitle;
+    var mathQ = isMathText(q);
+    var qText = $('questionText'), fig = $('questionFigure'), zh = $('zoomHint');
+    if (qText) { qText.hidden = !mathQ; if (mathQ) qText.innerHTML = renderRich(q.prompt); }
+    if (fig) {
+      fig.hidden = mathQ;
+      if (!mathQ) {
+        var img = $('questionImage');
+        img.src = q.image;
+        img.alt = 'السؤال ' + (quiz.idx + 1) + ' — ' + tTitle;
+      }
+    }
+    if (zh) zh.hidden = mathQ;
 
     // الحفظ
     var bbtn = $('bookmarkBtn');
@@ -396,7 +600,7 @@
     bbtn.textContent = item.marked ? '★ محفوظ' : '☆ حفظ السؤال';
 
     // الاختيارات
-    var n = Math.max(2, Math.min(q.choices || 4, LETTERS.length));
+    var n = optionCount(q);
     var cb = '';
     for (var i = 0; i < n; i++) {
       var cls = 'choice-btn';
@@ -412,8 +616,10 @@
       }
       cb += '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (disabled ? ' disabled' : '') +
         ' aria-label="الاختيار ' + LETTERS[i] + '"' + ((revealed || item.chosen === i) ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-        '<span class="letter">' + LETTERS[i] + '</span><span>الاختيار ' + LETTERS[i] + '</span></button>';
+        '<span class="letter">' + LETTERS[i] + '</span>' +
+        '<span class="choice-text' + (mathQ ? ' is-math' : '') + '">' + (mathQ ? renderRich(q.options[i]) : ('الاختيار ' + LETTERS[i])) + '</span></button>';
     }
+    $('choiceButtons').className = 'choice-buttons' + (mathQ ? ' math-choices' : '');
     $('choiceButtons').innerHTML = cb;
 
     // التغذية الراجعة
@@ -422,15 +628,15 @@
       fb.hidden = false;
       if (item.correct) {
         fb.className = 'feedback ok';
-        fb.textContent = '✓ إجابة صحيحة — أحسنت!';
+        fb.innerHTML = '<span>✓ إجابة صحيحة — أحسنت!</span>' + renderSolution(q);
       } else {
         fb.className = 'feedback bad';
-        fb.textContent = '✗ إجابة غير صحيحة — الإجابة الصحيحة هي: ' + LETTERS[q.answer];
+        fb.innerHTML = '<span>✗ إجابة غير صحيحة — الإجابة الصحيحة هي: ' + LETTERS[q.answer] + '</span>' + renderSolution(q);
       }
     } else {
       fb.hidden = true;
       fb.className = 'feedback';
-      fb.textContent = '';
+      fb.innerHTML = '';
     }
 
     $('answerLabel').textContent = revealed
@@ -474,7 +680,7 @@
     if (!quiz || quiz.submitted) return;
     var item = currentItem();
     if (!item) return;
-    var n = Math.max(2, Math.min(item.q.choices || 4, LETTERS.length));
+    var n = optionCount(item.q);
     if (i < 0 || i >= n) return;
     if (quiz.mode === 'practice' && item.chosen !== null) return; // لا تغيير بعد كشف الإجابة
     if (item.chosen === i) return;
@@ -555,16 +761,20 @@
     quiz.result = { correct: correct, wrong: wrong, skipped: skipped, total: total, pct: pct, elapsedMs: elapsedMs };
 
     // حفظ في السجل
-    state.history.unshift({
+    var histRec = {
       ts: now,
       subjectId: quiz.subjectId,
-      subjectTitle: quiz.subject.title,
+      subjectTitle: quiz.track === 'laws' ? (quiz.scopeTitle || 'تدريب شامل') : quiz.subject.title,
+      track: quiz.track || 'bank',
+      scope: quiz.scope || null,
+      scopeTitle: quiz.scopeTitle || null,
       mode: quiz.mode,
       total: total,
       correct: correct,
       pct: pct,
       seconds: Math.round(elapsedMs / 1000)
-    });
+    };
+    state.history.unshift(histRec);
     if (state.history.length > 100) state.history.length = 100;
     save(KEYS.history, state.history);
 
@@ -583,7 +793,9 @@
     ring.classList.toggle('fail', r.pct < 50);
     $('scorePct').textContent = r.pct + '%';
 
-    $('resultEyebrow').textContent = quiz.mode === 'exam' ? ('اختبار موقوت · ' + quiz.subject.title) : ('جلسة تدريب · ' + quiz.subject.title);
+    $('resultEyebrow').textContent = quiz.track === 'laws'
+      ? ('قوانين الفيزياء · ' + (quiz.scopeTitle || 'تدريب شامل'))
+      : (quiz.mode === 'exam' ? ('اختبار موقوت · ' + quiz.subject.title) : ('جلسة تدريب · ' + quiz.subject.title));
     var title;
     if (r.skipped === 0 && r.wrong === 0 && r.total > 0) title = 'علامة كاملة! أداء مثالي 🎉';
     else if (r.pct >= 90) title = 'ممتاز! أداء يستحق الثناء';
@@ -641,7 +853,7 @@
       if (it.chosen === null) { status = 'skip'; chip = 'متروكة'; }
       else if (it.chosen === q.answer) { status = 'ok'; chip = 'صحيحة'; }
       else { status = 'bad'; chip = 'خاطئة'; }
-      var tTitle = topicTitle(subj, q.topic);
+      var tTitle = questionTopicTitle(subj, q);
       var ansHtml = '';
       if (it.chosen !== null) {
         ansHtml += '<span class="' + (status === 'ok' ? 'good' : 'poor') + '">إجابتك: ' + LETTERS[it.chosen] + '</span>';
@@ -649,6 +861,21 @@
         ansHtml += '<span class="skip">لم تُجب</span>';
       }
       if (status !== 'ok') ansHtml += '<span class="good">الإجابة الصحيحة: ' + LETTERS[q.answer] + '</span>';
+      var bodyHtml;
+      if (isMathText(q)) {
+        var opts = (q.options || []).map(function (o, oi) {
+          var oc = 'review-opt';
+          if (oi === q.answer) oc += ' correct';
+          if (oi === it.chosen && oi !== q.answer) oc += ' chosen-wrong';
+          return '<li class="' + oc + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + renderRich(o) + '</span></li>';
+        }).join('');
+        bodyHtml = '<div class="review-question-text">' + renderRich(q.prompt) + '</div>' +
+          '<ul class="review-options">' + opts + '</ul>' + renderSolution(q);
+      } else {
+        bodyHtml = '<div class="review-img-wrap" data-zoom="' + entry.i + '" role="button" tabindex="0" aria-label="تكبير صورة السؤال">' +
+          '<img src="' + esc(q.image) + '" alt="السؤال ' + (entry.i + 1) + ' — ' + esc(tTitle) + '" loading="lazy">' +
+        '</div>';
+      }
       html += '<article class="review-item' + (it.marked ? ' marked-item' : '') + '" data-idx="' + entry.i + '">' +
         '<div class="review-head-row">' +
           '<div class="review-title"><span class="num">' + (entry.i + 1) + '</span><span>' + esc(tTitle) + '</span>' +
@@ -657,9 +884,7 @@
           '</div>' +
           '<span class="chip ' + status + '">' + chip + '</span>' +
         '</div>' +
-        '<div class="review-img-wrap" data-zoom="' + entry.i + '" role="button" tabindex="0" aria-label="تكبير صورة السؤال">' +
-          '<img src="' + esc(q.image) + '" alt="السؤال ' + (entry.i + 1) + ' — ' + esc(tTitle) + '" loading="lazy">' +
-        '</div>' +
+        bodyHtml +
         '<div class="review-answers">' + ansHtml + '</div>' +
         (q.imageError ? '' : '') +
       '</article>';
@@ -706,7 +931,8 @@
     }
     body.innerHTML = state.history.map(function (h) {
       return '<div class="history-row">' +
-        '<div><strong>' + esc(h.subjectTitle || '') + '</strong> · <b>' + h.correct + '/' + h.total + ' (' + h.pct + '%)</b>' +
+        '<div>' + (h.track === 'laws' ? '<span class="law-tag">قوانين الفيزياء</span> ' : '') +
+          '<strong>' + esc(h.subjectTitle || '') + '</strong> · <b>' + h.correct + '/' + h.total + ' (' + h.pct + '%)</b>' +
           '<small>' + fmtDate(h.ts) + ' · المدة ' + fmtClock((h.seconds || 0) * 1000) + '</small></div>' +
         '<span class="mode-tag' + (h.mode === 'exam' ? ' exam' : '') + '">' + (h.mode === 'exam' ? 'اختبار موقوت' : 'تدريب') + '</span>' +
         '<b>' + h.pct + '%</b>' +
@@ -873,6 +1099,23 @@
       startQuiz(qs);
     });
 
+    // تبويب القوانين
+    var stabs = $('subjectTabs');
+    if (stabs) stabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-home-tab]');
+      if (!b) return;
+      state.homeTab = b.getAttribute('data-home-tab') === 'laws' ? 'laws' : 'bank';
+      saveSettings();
+      syncHomeTabs();
+    });
+    var lgrid = $('lawsGrid');
+    if (lgrid) lgrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-law-start]');
+      if (b) startLawQuiz(b.getAttribute('data-law-start'));
+    });
+    var allLaws = $('startAllLawsBtn');
+    if (allLaws) allLaws.addEventListener('click', function () { startLawQuiz('all'); });
+
     // اختيار مادة
     $('subjectList').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-subject]');
@@ -961,7 +1204,16 @@
       if (!quiz) return;
       var wrongQs = quiz.items.filter(function (it) { return it.chosen !== it.q.answer; }).map(function (it) { return it.q; });
       if (!wrongQs.length) return;
-      startQuiz(wrongQs, 'practice');
+      if (quiz.track === 'laws') {
+        state.homeTab = 'laws';
+        startQuiz(wrongQs, 'practice', {
+          track: 'laws',
+          scope: quiz.scope,
+          scopeTitle: 'تدريب الأخطاء · ' + (quiz.scopeTitle || 'تدريب شامل')
+        });
+      } else {
+        startQuiz(wrongQs, 'practice');
+      }
     });
     $('newQuizBtn').addEventListener('click', function () {
       state.quiz = null;

@@ -108,6 +108,18 @@
       </ul>
       <p style="margin-top:12px"><a class="primary-btn" href="index.html" style="text-decoration:none;display:inline-block">جرّب الموقع الآن</a></p>
     </section>
+
+    <section class="panel">
+      <h2>قسم «القوانين» داخل مادة</h2>
+      <p>مادة الفيزياء تحتوي تبويبًا إضافيًا باسم <strong>القوانين</strong> يظهر بجوار «بنك الأسئلة». بياناته في ملف منفصل <code>js/laws-data.js</code> (المتغير <code>window.PHYSICS_LAWS</code>) حتى لا تختلط بأسئلة البنك المصوّرة، ولا يتأثر بنك الـ161 سؤالًا.</p>
+      <ul>
+        <li><code>laws</code>: قائمة القوانين، لكل قانون <code>id</code> و<code>name</code> و<code>chapter</code> و<code>page</code> (رقم صفحة الكتاب) و<code>formula</code> (بصيغة LaTeX) و<code>symbols</code> (تعريف الرموز ووحداتها) و<code>note</code> اختياري.</li>
+        <li><code>questions</code>: أسئلة نصية، لكل سؤال <code>id</code> و<code>lawId</code> و<code>topic</code> و<code>page</code> و<code>prompt</code> و<code>options</code> (نصوص الاختيارات) و<code>answer</code> (فهرس الإجابة) و<code>solution</code> (خطوات الحل المختصر: القانون، التعويض، الناتج).</li>
+        <li>أي نص بين علامتي <code>$…$</code> داخل <code>prompt</code> أو <code>options</code> أو <code>solution</code> أو <code>formula</code> يُرسم رياضيًا بواسطة <strong>KaTeX المحلي</strong> في <code>vendor/katex/</code> (يعمل دون إنترنت وعلى <code>file://</code>).</li>
+        <li>سجل جلسات القوانين يُوسم بـ «قوانين الفيزياء» ويُحسب منفصلًا عن إحصاءات بنك الأسئلة.</li>
+      </ul>
+      <p class="note">لإخفاء تبويب القوانين عن مادة ما، احذف الحقل <code>laws</code> من كائنها أو أفرغ مصفوفته.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
