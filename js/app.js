@@ -724,7 +724,7 @@
     var tTitle = questionTopicTitle(subj, q);
     var uTitle = q.lawId ? lawsLabel(subj) : unitOfTopic(subj, q.topic);
     $('questionTopic').textContent = uTitle ? (tTitle + ' · ' + uTitle) : tTitle;
-    $('questionOrigin').textContent = (q.lawId ? (lawOrigin(subj) + ' · صفحة ') : 'الملخص · صفحة ') + q.page;
+    $('questionOrigin').textContent = (q.lawId ? (lawOrigin(subj) + ' · صفحة ') : ((q.origin || 'الملخص') + ' · صفحة ')) + q.page;
 
     var mathQ = isMathText(q);
     var qText = $('questionText'), fig = $('questionFigure'), zh = $('zoomHint');
@@ -1148,7 +1148,7 @@
       html += '<article class="review-item' + (it.marked ? ' marked-item' : '') + '" data-idx="' + entry.i + '">' +
         '<div class="review-head-row">' +
           '<div class="review-title"><span class="num">' + (entry.i + 1) + '</span><span>' + esc(tTitle) + '</span>' +
-            '<span class="chip">صفحة ' + q.page + '</span>' +
+            '<span class="chip">' + (q.origin ? esc(q.origin) + ' · ' : '') + 'صفحة ' + q.page + '</span>' +
             (it.marked ? '<span class="chip skip">محفوظة</span>' : '') +
           '</div>' +
           '<span class="chip ' + status + '">' + chip + '</span>' +

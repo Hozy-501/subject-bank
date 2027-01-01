@@ -250,6 +250,16 @@ window.SUBJECT_BANK = {
      "image": "assets/questions/physics/q016.jpg"
     },
     {
+     "id": "q162",
+     "page": 12,
+     "no": 1,
+     "topic": "fluids",
+     "answer": 2,
+     "choices": 4,
+     "image": "assets/questions/physics/q162.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
      "id": "q017",
      "page": 6,
      "no": 1,
