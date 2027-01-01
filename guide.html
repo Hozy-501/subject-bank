@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>دليل إضافة مادة جديدة | مِرقاة</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D9%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="مِرقاة — العودة للرئيسية">
+      <span class="brand-mark" aria-hidden="true">م</span>
+      <span><strong>مِرقاة</strong><small>بنك الاختبارات</small></span>
+    </a>
+    <nav class="header-actions" aria-label="أدوات">
+      <a class="ghost-btn" href="index.html" style="text-decoration:none">← العودة للرئيسية</a>
+      <button class="ghost-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <section class="panel">
+      <p class="eyebrow">دليل مختصر</p>
+      <h1>كيف تضيف مادة جديدة (مثل الكيمياء) دون تعديل التطبيق؟</h1>
+      <p>التطبيق يقرأ كل شيء من ملف بيانات واحد: <code>js/subjects-data.js</code>. أي مادة تُضاف هناك تظهر تلقائيًا في الصفحة الرئيسية بقائمة الدروس والوحدات والإعدادات والنتائج. لا تحتاج لتعديل <code>index.html</code> ولا <code>js/app.js</code>.</p>
+      <p class="note">قاعدة ذهبية: لا ترفع ملف الـ PDF الأصلي إلى المستودع العام. ارفع فقط صور الأسئلة المنظّفة داخل <code>assets/questions/&lt;subject-id&gt;/</code>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>الخطوات</h2>
+      <ol class="steps">
+        <li><strong>أنشئ مجلد الصور:</strong> <code>assets/questions/chemistry/</code> وضع فيه صور الأسئلة بصيغة JPG وبأسماء متسلسلة مثل <code>q001.jpg</code>، <code>q002.jpg</code>… تُقصّ كل صورة بحيث تحتوي نص السؤال والاختيارات فقط (بدون حلول أو تظليل).</li>
+        <li><strong>افتح <code>js/subjects-data.js</code></strong> وابحث عن مادة <code>chemistry</code> الجاهزة (المعلّمة بـ <code>"comingSoon": true</code>).</li>
+        <li><strong>عرّف الوحدات والدروس:</strong> كل درس له معرّف إنجليزي قصير (<code>id</code>) وعنوان عربي (<code>title</code>)، والوحدات تجمع هذه المعرّفات في مصفوفة <code>topics</code>.</li>
+        <li><strong>أضف الأسئلة:</strong> لكل سؤال كائن بالحقول التالية، ثم احذف <code>"comingSoon": true</code> واملأ <code>units</code> و<code>topics</code> و<code>questions</code>.</li>
+        <li><strong>اختبر محليًا:</strong> افتح <code>index.html</code> بالمتصفح (أو شغّل خادمًا محليًا)، بدّل إلى مادة الكيمياء، وجرّب وضع التدريب والاختبار الموقوت.</li>
+        <li><strong>انشر:</strong> ارفع الملفات إلى GitHub Pages، وستظهر المادة الجديدة لكل الطلاب.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>بنية السؤال</h2>
+      <pre><code>{
+  "id": "chem001",              // معرّف فريد (يُستخدم في المحفوظات)
+  "page": 12,                    // رقم الصفحة في المصدر (للعرض فقط)
+  "no": 3,                       // ترتيب السؤال في الصفحة
+  "topic": "atomic_structure",   // يجب أن يطابق معرّف درس معرّفًا في topics
+  "answer": 1,                   // فهرس الإجابة الصحيحة: 0=أ، 1=ب، 2=ج، 3=د، 4=هـ
+  "choices": 4,                  // عدد الاختيارات الظاهرة في الصورة
+  "image": "assets/questions/chemistry/q001.jpg"
+}</code></pre>
+      <ul>
+        <li><code>answer</code> يعتمد على ترتيب الحروف في الصورة: <strong>أ = 0</strong>، <strong>ب = 1</strong>، <strong>ج = 2</strong>، <strong>د = 3</strong>.</li>
+        <li>الأسئلة ذات الخيارين (صحيحة/خاطئة) أو الأسئلة المقالية لا تُضاف؛ التطبيق مخصص للاختيار من متعدد فقط.</li>
+        <li>الصورة نفسها هي التي تعرض نص السؤال، لذلك لا حاجة لكتابة نص السؤال في البيانات.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>مثال كامل لمادة الكيمياء</h2>
+      <pre><code>window.SUBJECT_BANK = {
+  "subjects": [
+    {
+      "id": "physics",
+      "title": "الفيزياء",
+      "accent": "#0f766e",
+      // ... بيانات الفيزياء كما هي
+    },
+    {
+      "id": "chemistry",
+      "title": "الكيمياء",
+      "subtitle": "ملخص الكيمياء",
+      "description": "بنك أسئلة الكيمياء المصوّرة.",
+      "source": { "label": "ملخص الكيمياء.pdf", "pages": 20 },
+      "accent": "#8a4b0f",
+      "units": [
+        { "id": "u1", "title": "التركيب الذري", "topics": ["atomic_structure"] }
+      ],
+      "topics": [
+        { "id": "atomic_structure", "title": "التركيب الذري" }
+      ],
+      "questions": [
+        {
+          "id": "chem001",
+          "page": 3,
+          "no": 1,
+          "topic": "atomic_structure",
+          "answer": 2,
+          "choices": 4,
+          "image": "assets/questions/chemistry/q001.jpg"
+        }
+      ]
+    }
+  ]
+};</code></pre>
+      <p class="note">نصيحة: عند إضافة عشرات الأسئلة، ولّد كائنات الأسئلة تلقائيًا بسكربت بسيط أو من جدول Excel/CSV ثم الصق الناتج داخل <code>js/subjects-data.js</code>، وتأكد من تطابق معرفات الدروس بين <code>topics</code> وحقل <code>topic</code> في كل سؤال.</p>
+    </section>
+
+    <section class="panel">
+      <h2>ملاحظات تقنية</h2>
+      <ul>
+        <li>كل شيء يعمل محليًا (بدون خادم أو إنترنت)، والإجابات والسجل تُحفظ في <code>localStorage</code> داخل متصفح الطالب.</li>
+        <li>إذا أضفت مادة ثالثة، أعد نفس الخطوات بإضافة كائن جديد في مصفوفة <code>subjects</code>.</li>
+        <li>لتغيير ترتيب المواد في الصفحة الرئيسية، غيّر ترتيب الكائنات داخل <code>subjects</code>.</li>
+        <li>لإخفاء مادة مؤقتًا، أضف لها <code>"comingSoon": true</code>.</li>
+      </ul>
+      <p style="margin-top:12px"><a class="primary-btn" href="index.html" style="text-decoration:none;display:inline-block">جرّب الموقع الآن</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>مِرقاة — أداة محلية للمراجعة.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var b = document.getElementById('themeBtn');
+      function apply(t) {
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+        b.textContent = t === 'dark' ? '☀️' : '🌙';
+      }
+      var t = 'light';
+      try { t = localStorage.getItem('mirqah:theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      apply(t);
+      b.addEventListener('click', function () {
+        t = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        try { localStorage.setItem('mirqah:theme', t); } catch (e) {}
+        apply(t);
+      });
+    })();
+  </script>
+</body>
+</html>

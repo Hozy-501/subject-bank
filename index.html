@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>مِرقاة | بنك الاختبارات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D9%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تجاوز إلى المحتوى</a>
+  <header class="site-header">
+    <a class="brand" href="#home" id="brandLink" aria-label="مِرقاة — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">م</span>
+      <span><strong>مِرقاة</strong><small>بنك الاختبارات</small></span>
+    </a>
+    <nav class="header-actions" aria-label="أدوات">
+      <button class="ghost-btn" id="historyBtn" type="button">سجلّي</button>
+      <button class="ghost-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HOME ============ -->
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">تدرّب بذكاء، لا بالحفظ الأعمى</p>
+          <h1 id="heroTitle">اختبر نفسك في <span class="ink-accent">الفيزياء</span></h1>
+          <p class="lede" id="heroDesc"></p>
+          <div class="hero-stats" id="heroStats" aria-label="ملخص البنك"></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="art-card">
+            <span class="art-tag">سؤال اليوم</span>
+            <p class="art-q">ما العلاقة بين مقدار القوة المؤثرة وشدة المجال المغناطيسي؟</p>
+            <div class="art-options"><i>أ</i><i>ب</i><i class="pick">ج</i><i>د</i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <section class="panel setup-panel" aria-labelledby="setupTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">إعداد الجلسة</p>
+              <h2 id="setupTitle">اختر شكل الاختبار</h2>
+            </div>
+            <span class="pill" id="availablePill"></span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="نوع الجلسة">
+            <button type="button" role="tab" class="mode-btn active" id="modePractice" aria-selected="true" data-mode="practice">
+              <span class="mode-icon">◎</span>
+              <span><strong>وضع التدريب</strong><small>تصحيح فوري بعد كل سؤال</small></span>
+            </button>
+            <button type="button" role="tab" class="mode-btn" id="modeExam" aria-selected="false" data-mode="exam">
+              <span class="mode-icon">◷</span>
+              <span><strong>اختبار موقوت</strong><small>المراجعة والنتيجة بعد التسليم</small></span>
+            </button>
+          </div>
+
+          <div class="form-block">
+            <div class="block-title"><h3>الوحدات والدروس</h3><div class="mini-actions"><button type="button" class="link-btn" id="selectAllTopics">تحديد الكل</button><button type="button" class="link-btn" id="clearTopics">إلغاء التحديد</button></div></div>
+            <div id="unitList" class="unit-list"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-block stepper-block">
+              <label class="block-title" for="countRange"><h3>عدد الأسئلة</h3><output id="countOut">20</output></label>
+              <input type="range" id="countRange" min="1" max="20" value="20" step="1">
+              <div class="quick-row" id="countPresets">
+                <button type="button" data-count="5">5</button><button type="button" data-count="10">10</button><button type="button" data-count="20">20</button><button type="button" data-count="all">الكل</button>
+              </div>
+            </div>
+            <div class="form-block stepper-block">
+              <label class="block-title" for="minutesInput"><h3>المدة <small>(بالدقائق)</small></h3></label>
+              <div class="number-wrap"><button type="button" id="minMinus" aria-label="إنقاص الدقائق">−</button><input id="minutesInput" type="number" min="1" max="300" value="30" inputmode="numeric"><button type="button" id="minPlus" aria-label="زيادة الدقائق">+</button></div>
+              <div class="quick-row" id="minPresets"><button type="button" data-min="10">10</button><button type="button" data-min="20">20</button><button type="button" data-min="30">30</button><button type="button" data-min="45">45</button></div>
+            </div>
+          </div>
+
+          <label class="check-row"><input type="checkbox" id="shuffleQuestions" checked><span><strong>ترتيب عشوائي للأسئلة</strong><small>يمنع حفظ ترتيب الصفحات</small></span></label>
+
+          <button type="button" class="primary-btn big" id="startBtn">ابدأ الجلسة <span aria-hidden="true">←</span></button>
+          <p class="fine-print">الإجابات تظهر فقط في التدريب بعد الاختيار، أو في الاختبار بعد التسليم. لا يُرسل أي شيء إلى الإنترنت.</p>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel stats-panel" aria-labelledby="statsTitle">
+            <div class="panel-head"><div><p class="eyebrow">لمحة سريعة</p><h2 id="statsTitle">تقدّمك</h2></div></div>
+            <div class="stat-tiles">
+              <div class="stat-tile"><span id="statAttempts">0</span><small>جلسة مكتملة</small></div>
+              <div class="stat-tile"><span id="statBest">—</span><small>أفضل نتيجة</small></div>
+              <div class="stat-tile"><span id="statBookmarks">0</span><small>أسئلة محفوظة</small></div>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+          </section>
+          <section class="panel tip-panel">
+            <span class="tip-mark">✦</span>
+            <h3>نصيحة قبل البدء</h3>
+            <p>الأسئلة والاختيارات صور من الملخص الأصلي، لذلك اقرأ الصورة جيدًا ثم اختر الحرف المقابل. يمكنك تكبير الصورة بالنقر عليها أثناء الاختبار.</p>
+          </section>
+          <section class="panel subjects-panel" aria-labelledby="subjectsTitle">
+            <h3 id="subjectsTitle">المواد المتاحة</h3>
+            <div id="subjectList" class="subject-list"></div>
+            <a href="guide.html" class="link-btn">دليل إضافة مادة جديدة</a>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="quizView" class="view" hidden>
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <button type="button" class="ghost-btn" id="quitQuiz">خروج</button>
+          <span class="pill" id="quizModePill">تدريب</span>
+          <span class="quiz-counter"><b id="qCurrent">1</b> / <span id="qTotal">20</span></span>
+        </div>
+        <div class="timer" id="timerBox" aria-live="off"><span class="timer-dot"></span><span id="timerText">30:00</span></div>
+        <button type="button" class="bookmark-btn" id="bookmarkBtn" aria-pressed="false">☆ حفظ السؤال</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="quiz-layout">
+        <div class="question-card" id="questionCard">
+          <div class="question-head">
+            <p class="eyebrow" id="questionTopic"></p>
+            <span class="pill soft" id="questionOrigin"></span>
+          </div>
+          <figure class="question-figure" id="questionFigure">
+            <img id="questionImage" src="" alt="نص السؤال والاختيارات" loading="eager">
+          </figure>
+          <p class="zoom-hint">اضغط على الصورة لتكبيرها</p>
+          <div class="answer-zone">
+            <p class="answer-label" id="answerLabel">اختر الإجابة الصحيحة</p>
+            <div class="choice-buttons" id="choiceButtons" role="group" aria-labelledby="answerLabel"></div>
+            <div class="feedback" id="feedback" hidden role="status"></div>
+          </div>
+          <div class="question-actions">
+            <button type="button" class="ghost-btn" id="prevBtn">→ السابق</button>
+            <button type="button" class="primary-btn" id="nextBtn">السؤال التالي ←</button>
+            <button type="button" class="primary-btn" id="submitBtn" hidden>تسليم الاختبار</button>
+          </div>
+        </div>
+        <aside class="palette-card" aria-label="خريطة الأسئلة">
+          <h3>خريطة الأسئلة</h3>
+          <div class="palette" id="palette"></div>
+          <div class="palette-legend"><span><i class="key current"></i>الحالي</span><span><i class="key answered"></i>مجاب</span><span><i class="key marked"></i>محفوظ</span></div>
+        </aside>
+      </div>
+
+      <div class="mobile-bar">
+        <button type="button" class="ghost-btn" id="prevBtnM">السابق</button>
+        <button type="button" class="primary-btn" id="nextBtnM">التالي</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="resultView" class="view" hidden>
+      <div class="result-hero panel">
+        <div class="score-ring" id="scoreRing"><span id="scorePct">0%</span><small>النتيجة</small></div>
+        <div class="result-copy">
+          <p class="eyebrow" id="resultEyebrow">انتهت الجلسة</p>
+          <h1 id="resultTitle">أحسنت، نتيجة جيدة</h1>
+          <p id="resultSummary"></p>
+          <div class="result-stats">
+            <div><b id="resCorrect">0</b><span>صحيحة</span></div>
+            <div><b id="resWrong">0</b><span>خاطئة</span></div>
+            <div><b id="resSkipped">0</b><span>متروكة</span></div>
+            <div><b id="resTime">0:00</b><span>الوقت</span></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="primary-btn" id="retryWrongBtn">تدريب الأخطاء فقط</button>
+            <button type="button" class="ghost-btn" id="newQuizBtn">جلسة جديدة</button>
+            <button type="button" class="ghost-btn" id="homeBtn">الرئيسية</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-head">
+        <h2>مراجعة الأسئلة</h2>
+        <div class="filter-switch" id="reviewFilter" role="tablist" aria-label="تصفية المراجعة">
+          <button type="button" class="active" data-filter="all" role="tab" aria-selected="true">الكل</button>
+          <button type="button" data-filter="wrong" role="tab" aria-selected="false">الأخطاء</button>
+          <button type="button" data-filter="marked" role="tab" aria-selected="false">المحفوظة</button>
+        </div>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>مِرقاة — أداة محلية للمراجعة. المصدر الحالي: <span id="footerSource">ملخص الفيزياء</span>.</p>
+  </footer>
+
+  <!-- lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-label="عرض الصورة مكبرة">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+    <img id="lightboxImg" src="" alt="عرض مكبّر للسؤال">
+  </dialog>
+
+  <!-- quit confirm -->
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <h3 id="confirmTitle">إنهاء الجلسة؟</h3>
+    <p id="confirmText">سيُحتسب ما أجبت عنه فقط، ولن تتمكّن من إكمال بقية الأسئلة.</p>
+    <div class="dialog-actions">
+      <button type="button" class="ghost-btn" id="confirmCancel">متابعة الحل</button>
+      <button type="button" class="danger-btn" id="confirmOk">إنهاء الجلسة</button>
+    </div>
+  </dialog>
+
+  <!-- history -->
+  <dialog id="historyDialog" class="history-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">سجلّ الجلسات</p><h3>تقدّمك مع الوقت</h3></div><button type="button" class="icon-btn" id="historyClose" aria-label="إغلاق">×</button></div>
+    <div id="historyBody"></div>
+    <div class="dialog-actions between"><button type="button" class="link-btn" id="clearHistory">مسح السجل</button><span class="fine-print">يُحفظ السجل في متصفح هذا الجهاز فقط.</span></div>
+  </dialog>
+
+  <script src="js/subjects-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
