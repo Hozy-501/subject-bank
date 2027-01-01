@@ -258,6 +258,9 @@
       var el = $(v);
       if (el) el.hidden = (v !== id);
     });
+    var fbtn = $('focusBtn');
+    if (fbtn) fbtn.hidden = (id !== 'quizView');
+    if (id !== 'quizView') closeFocus(false);
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -799,6 +802,130 @@
     }
 
     renderPalette();
+    if (isFocusOpen()) renderFocus();
+  }
+
+  /* ---------- وضع التركيز: صورة/نص السؤال + الاختيارات + السابق/التالي فقط ---------- */
+  function isFocusOpen() {
+    var o = $('focusOverlay');
+    return !!(o && !o.hidden);
+  }
+
+  function openFocus() {
+    var quiz = state.quiz, o = $('focusOverlay');
+    if (!quiz || quiz.submitted || !o) return;
+    o.hidden = false;
+    o.setAttribute('tabindex', '-1');
+    document.body.classList.add('focus-on');
+    var btn = $('focusBtn');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
+    renderFocus();
+    try { o.focus({ preventScroll: true }); } catch (e) { try { o.focus(); } catch (e2) {} }
+  }
+
+  function closeFocus(restore) {
+    var o = $('focusOverlay');
+    if (!o || o.hidden) return;
+    o.hidden = true;
+    document.body.classList.remove('focus-on');
+    var btn = $('focusBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      if (restore !== false) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+
+  function toggleFocus() {
+    if (isFocusOpen()) closeFocus(); else openFocus();
+  }
+
+  function renderFocus() {
+    var quiz = state.quiz, o = $('focusOverlay');
+    if (!quiz || !o || o.hidden) return;
+    var subj = quiz.subject;
+    var item = currentItem();
+    if (!item) return;
+    var q = item.q;
+    var total = quiz.items.length;
+    var last = quiz.idx === total - 1;
+    var answered = item.chosen !== null;
+    var revealed = quiz.mode === 'practice' && answered;
+    var mathQ = isMathText(q);
+
+    $('focusCurrent').textContent = quiz.idx + 1;
+    $('focusTotal').textContent = total;
+
+    // السؤال: صورة مقصوصة أو نص (القوانين)
+    var fig = $('focusFigure'), img = $('focusImage'), txt = $('focusText');
+    if (mathQ) {
+      if (fig) fig.hidden = true;
+      if (img) { img.removeAttribute('src'); img.alt = ''; }
+      if (txt) { txt.hidden = false; txt.innerHTML = '<div class="focus-prompt">' + renderRich(q.prompt) + '</div>'; }
+    } else {
+      if (txt) { txt.hidden = true; txt.innerHTML = ''; }
+      if (fig) fig.hidden = false;
+      if (img) {
+        img.src = q.image;
+        img.alt = 'السؤال ' + (quiz.idx + 1) + ' — ' + questionTopicTitle(subj, q);
+      }
+    }
+
+    // الاختيارات
+    var n = optionCount(q);
+    var cb = '';
+    for (var i = 0; i < n; i++) {
+      var cls = 'focus-choice';
+      var disabled = false;
+      if (revealed) {
+        disabled = true;
+        if (i === q.answer) cls += ' correct';
+        else if (i === item.chosen) cls += ' wrong';
+        else cls += ' dim';
+        if (i === q.answer && i === item.chosen) cls += ' selected';
+      } else if (item.chosen === i) {
+        cls += ' selected';
+      }
+      cb += '<button type="button" class="' + cls + '" data-focus-choice="' + i + '"' + (disabled ? ' disabled' : '') +
+        ' aria-label="الاختيار ' + LETTERS[i] + '" aria-pressed="' + ((revealed || item.chosen === i) ? 'true' : 'false') + '">' +
+        '<span class="letter">' + LETTERS[i] + '</span>' +
+        (mathQ ? '<span class="choice-text">' + renderRich(q.options[i]) + '</span>' : '') + '</button>';
+    }
+    var fc = $('focusChoices');
+    if (fc) {
+      fc.className = 'focus-choices' + (mathQ ? ' is-math' : '');
+      fc.innerHTML = cb;
+    }
+
+    // التغذية الراجعة في التدريب (بدون الحل، حتى لا يتشتت التركيز)
+    var ffb = $('focusFeedback');
+    if (ffb) {
+      if (revealed) {
+        ffb.hidden = false;
+        if (item.correct) {
+          ffb.className = 'focus-feedback ok';
+          ffb.innerHTML = ICONS.checkCircle + 'الإجابة صحيحة';
+        } else {
+          ffb.className = 'focus-feedback bad';
+          ffb.innerHTML = ICONS.xCircle + 'الإجابة غير صحيحة · الصحيح: ' + LETTERS[q.answer];
+        }
+      } else {
+        ffb.hidden = true;
+        ffb.className = 'focus-feedback';
+        ffb.innerHTML = '';
+      }
+    }
+
+    // أزرار التنقل
+    var fp = $('focusPrev');
+    if (fp) fp.disabled = quiz.idx === 0;
+    var fn = $('focusNext'), fs = $('focusSubmit');
+    if (fn) {
+      fn.hidden = (quiz.mode === 'exam' && last);
+      fn.innerHTML = quiz.mode === 'practice'
+        ? '<span>' + (last ? 'عرض النتيجة' : 'السؤال التالي') + '</span>' + ICONS.arrowLeft
+        : '<span>السؤال التالي</span>' + ICONS.arrowLeft;
+    }
+    if (fs) fs.hidden = !(quiz.mode === 'exam' && last);
   }
 
   function renderPalette() {
@@ -1293,6 +1420,37 @@
     $('nextBtnM').addEventListener('click', goNext);
     $('submitBtn').addEventListener('click', askSubmit);
     $('bookmarkBtn').addEventListener('click', toggleMark);
+
+    // وضع التركيز
+    $('focusBtn').addEventListener('click', toggleFocus);
+    $('focusExit').addEventListener('click', function () { closeFocus(); });
+    $('focusChoices').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-focus-choice]');
+      if (!b || b.disabled) return;
+      chooseOption(parseInt(b.getAttribute('data-focus-choice'), 10));
+    });
+    $('focusPrev').addEventListener('click', goPrev);
+    $('focusNext').addEventListener('click', goNext);
+    $('focusSubmit').addEventListener('click', askSubmit);
+    document.addEventListener('keydown', function (e) {
+      if (!isFocusOpen()) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeFocus(); return; }
+      if (e.key !== 'Tab') return;
+      var o = $('focusOverlay');
+      var f = Array.prototype.slice.call(o.querySelectorAll('button')).filter(function (el) {
+        return !el.disabled && !el.hidden && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      var inside = o.contains(document.activeElement);
+      if (e.shiftKey) {
+        if (!inside || document.activeElement === first || document.activeElement === o) { e.preventDefault(); lastEl.focus(); }
+      } else if (!inside || document.activeElement === lastEl) {
+        e.preventDefault(); first.focus();
+      }
+    });
+
     $('palette').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-goto]');
       if (!b) return;
