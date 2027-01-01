@@ -28,7 +28,8 @@
     <section class="panel">
       <p class="eyebrow">دليل مختصر</p>
       <h1>كيف تضيف مادة جديدة (مثل الكيمياء) دون تعديل التطبيق؟</h1>
-      <p>التطبيق يقرأ كل شيء من ملف بيانات واحد: <code>js/subjects-data.js</code>. أي مادة تُضاف هناك تظهر تلقائيًا في الصفحة الرئيسية بقائمة الدروس والوحدات والإعدادات والنتائج. لا تحتاج لتعديل <code>index.html</code> ولا <code>js/app.js</code>.</p>
+      <p>التطبيق يقرأ كل شيء من ملف بيانات واحد: <code>js/subjects-data.js</code>. أي مادة تُضاف هناك تظهر تلقائيًا في شريط المواد أعلى الصفحة وفي بطاقة «المواد المتاحة»، مع قائمة الدروس والوحدات والإعدادات والنتائج. لا تحتاج لتعديل <code>index.html</code> ولا <code>js/app.js</code>.</p>
+      <p>المادة التي لا بيانات قوانين لها يعرض هيرو الصفحة الرئيسية اسمها وعدد أسئلتها على السبّورة، وأول سؤال حقيقي من بنك أسئلتها في البطاقة الورقية.</p>
       <p class="note">قاعدة ذهبية: لا ترفع ملف الـ PDF الأصلي إلى المستودع العام. ارفع فقط صور الأسئلة المنظّفة داخل <code>assets/questions/&lt;subject-id&gt;/</code>.</p>
     </section>
 
@@ -115,14 +116,23 @@
 
     <section class="panel">
       <h2>قسم «القوانين» داخل مادة</h2>
-      <p>مادة الفيزياء تحتوي تبويبًا إضافيًا باسم <strong>القوانين</strong> يظهر بجوار «بنك الأسئلة». بياناته في ملف منفصل <code>js/laws-data.js</code> (المتغير <code>window.PHYSICS_LAWS</code>) حتى لا تختلط بأسئلة البنك المصوّرة، ولا يتأثر بنك الـ161 سؤالًا.</p>
+      <p>أي مادة لها بنك قوانين تحصل تلقائيًا على تبويب <strong>القوانين</strong> بجوار «بنك الأسئلة»، وبيانات القوانين في ملف منفصل حتى لا تختلط بأسئلة البنك المصوّرة. البنوك تُسجَّل في السجل العام <code>window.LAW_BANKS</code> بمفتاح <code>subjectId</code>؛ فيزياء في <code>js/laws-data.js</code> باسم <code>window.LAW_BANKS.physics</code>.</p>
       <ul>
         <li><code>laws</code>: قائمة القوانين، لكل قانون <code>id</code> و<code>name</code> و<code>chapter</code> و<code>page</code> (رقم صفحة الكتاب) و<code>formula</code> (بصيغة LaTeX) و<code>symbols</code> (تعريف الرموز ووحداتها) و<code>note</code> اختياري.</li>
         <li><code>questions</code>: أسئلة نصية، لكل سؤال <code>id</code> و<code>lawId</code> و<code>topic</code> و<code>page</code> و<code>prompt</code> و<code>options</code> (نصوص الاختيارات) و<code>answer</code> (فهرس الإجابة) و<code>solution</code> (خطوات الحل المختصر: القانون، التعويض، الناتج).</li>
+        <li><code>source</code>: <code>label</code> و<code>note</code> يظهران أسفل البطاقات، و<code>origin</code> (مثل «كتاب 1448») و<code>eyebrow</code> و<code>lede</code> لنصوص رأس القسم — كلها اختيارية.</li>
         <li>أي نص بين علامتي <code>$…$</code> داخل <code>prompt</code> أو <code>options</code> أو <code>solution</code> أو <code>formula</code> يُرسم رياضيًا بواسطة <strong>KaTeX المحلي</strong> في <code>vendor/katex/</code> (يعمل دون إنترنت وعلى <code>file://</code>).</li>
-        <li>سجل جلسات القوانين يُوسم بـ «قوانين الفيزياء» ويُحسب منفصلًا عن إحصاءات بنك الأسئلة.</li>
+        <li>سجل جلسات القوانين يُوسم باسم المادة («قوانين الفيزياء»، «قوانين الكيمياء»…) ويُحسب منفصلًا عن إحصاءات بنك الأسئلة.</li>
       </ul>
-      <p class="note">لإخفاء تبويب القوانين عن مادة ما، احذف الحقل <code>laws</code> من كائنها أو أفرغ مصفوفته.</p>
+      <p>لإضافة قوانين للكيمياء لاحقًا: أنشئ <code>js/laws-chemistry-data.js</code> وعرّف فيه <code>window.LAW_BANKS.chemistry</code> بنفس البنية، ثم أضف وسم <code>&lt;script src="js/laws-chemistry-data.js"&gt;&lt;/script&gt;</code> في <code>index.html</code> قبل <code>js/app.js</code>. يظهر التبويب والبطاقات وهيرو الصيغة في السبّورة تلقائيًا، دون تعديل <code>app.js</code>.</p>
+      <pre><code>window.LAW_BANKS = window.LAW_BANKS || {};
+window.LAW_BANKS.chemistry = {
+  subjectId: "chemistry",
+  source: { label: "كتاب الكيمياء", note: "", origin: "كتاب الكيمياء" },
+  laws: [ /* نفس حقول قانون الفيزياء */ ],
+  questions: [ /* نفس حقول سؤال التدريب */ ]
+};</code></pre>
+      <p class="note">مادة بلا بنك قوانين يُخفى عنها تبويب القوانين، ويظهر مكانه في السبّورة اسمها وأول سؤال من بنك أسئلتها.</p>
     </section>
   </main>
 

@@ -29,7 +29,8 @@
   <main id="main">
     <!-- ============ HOME ============ -->
     <section id="homeView" class="view">
-      <div id="subjectTabs" class="subject-tabs" role="tablist" aria-label="أقسام الفيزياء" hidden>
+      <div id="subjectStrip" class="subject-strip" role="group" aria-label="اختيار المادة" hidden></div>
+      <div id="subjectTabs" class="subject-tabs" role="tablist" aria-label="أقسام المادة" hidden>
         <button type="button" role="tab" class="active" data-home-tab="bank" aria-selected="true">بنك الأسئلة <small>161 سؤالًا</small></button>
         <button type="button" role="tab" data-home-tab="laws" aria-selected="false">القوانين <small>8 قوانين · 40 سؤالًا</small></button>
       </div>
@@ -126,9 +127,9 @@
       <section id="lawsPane" class="home-pane" hidden aria-label="قوانين الفيزياء">
         <div class="laws-head">
           <div class="laws-head-copy">
-            <p class="eyebrow">الفيزياء 3-1 · كتاب 1448</p>
-            <h1 class="section-title">قوانين الفيزياء</h1>
-            <p class="lede">ثمانية قوانين من كتاب الفيزياء 3-1 (طبعة 1448) بصيغها الرياضية وحدودها، ومع كل قانون خمسة أسئلة تدريب نصية بحلول مختصرة.</p>
+            <p class="eyebrow" id="lawsEyebrow">الفيزياء 3-1 · كتاب 1448</p>
+            <h1 class="section-title" id="lawsTitle">قوانين الفيزياء</h1>
+            <p class="lede" id="lawsLede">ثمانية قوانين من كتاب الفيزياء 3-1 (طبعة 1448) بصيغها الرياضية وحدودها، ومع كل قانون خمسة أسئلة تدريب نصية بحلول مختصرة.</p>
             <div class="hero-stats hero-stats-paper" id="lawHeroStats"></div>
           </div>
           <div class="laws-hero-actions">

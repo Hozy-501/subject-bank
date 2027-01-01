@@ -6,15 +6,35 @@
   'use strict';
 
   var BANK = (window.SUBJECT_BANK && Array.isArray(window.SUBJECT_BANK.subjects)) ? window.SUBJECT_BANK : { subjects: [] };
-  var LAW_BANK = (window.PHYSICS_LAWS && Array.isArray(window.PHYSICS_LAWS.laws)) ? window.PHYSICS_LAWS : { laws: [], questions: [], source: {} };
-  if (LAW_BANK.laws.length) {
+  /* بنوك القوانين: سجل عام window.LAW_BANKS (مفتاحه subjectId)، مع توافق خلفي مع window.PHYSICS_LAWS */
+  var LAW_BANKS = (function () {
+    var out = [], seen = {};
+    function add(bank, key) {
+      if (!bank || !Array.isArray(bank.laws) || !bank.laws.length) return;
+      var sid = bank.subjectId || key || 'physics';
+      if (seen[sid]) return;
+      seen[sid] = 1;
+      bank.subjectId = sid;
+      out.push(bank);
+    }
+    var reg = window.LAW_BANKS;
+    if (reg && typeof reg === 'object' && !Array.isArray(reg)) {
+      Object.keys(reg).forEach(function (k) { add(reg[k], k); });
+    } else if (Array.isArray(reg)) {
+      reg.forEach(function (b) { add(b, b && b.subjectId); });
+    }
+    add(window.PHYSICS_LAWS, 'physics');
+    return out;
+  })();
+  LAW_BANKS.forEach(function (bank) {
     BANK.subjects.forEach(function (s) {
-      if (s.id === (LAW_BANK.subjectId || 'physics')) {
-        s.laws = LAW_BANK.laws;
-        s.lawQuestions = LAW_BANK.questions || [];
+      if (s.id === bank.subjectId && !(s.laws && s.laws.length)) {
+        s.laws = bank.laws;
+        s.lawQuestions = bank.questions || [];
+        s.lawSource = bank.source || {};
       }
     });
-  }
+  });
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز'];
   var SOL_TAGS = ['القانون', 'التعويض', 'الناتج'];
   var ICONS = {
@@ -119,6 +139,12 @@
     return null;
   }
   function lawTitle(subj, id) { var l = lawById(subj, id); return l ? l.name : 'قانون'; }
+  function lawsLabel(subj) { return 'قوانين ' + (subj && subj.title ? subj.title : ''); }
+  function lawOrigin(subj) { return (subj && subj.lawSource && subj.lawSource.origin) ? subj.lawSource.origin : 'كتاب 1448'; }
+  function subjectById(id) {
+    for (var i = 0; i < state.subjects.length; i++) if (state.subjects[i].id === id) return state.subjects[i];
+    return null;
+  }
 
   /* ---------- رسم الصيغ الرياضية (KaTeX محلي) ---------- */
   function renderMath(tex, display) {
@@ -317,41 +343,106 @@
     });
     $('subjectList').innerHTML = sl;
 
+    renderSubjectStrip();
     renderStats();
     renderLaws();
     syncHomeTabs();
   }
 
-  /* ---------- معاينة حقيقية في السبّورة (من بيانات القوانين) ---------- */
+  /* ---------- شريط المواد (hub الاختيار أعلى الصفحة) ---------- */
+  function renderSubjectStrip() {
+    var wrap = $('subjectStrip');
+    if (!wrap) return;
+    if (!state.subjects || state.subjects.length < 2) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+    var cur = state.subject;
+    var html = '';
+    state.subjects.forEach(function (s) {
+      var isActive = cur && s.id === cur.id;
+      var soon = !!s.comingSoon || !s.questions || !s.questions.length;
+      html += '<button type="button" class="subject-pill' + (isActive ? ' active' : '') + '" data-subject="' + esc(s.id) + '"' +
+        (soon ? ' disabled' : '') + ' aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+        '<span class="subj-dot" style="background:' + esc(s.accent || '#1c5e4b') + '" aria-hidden="true"></span>' +
+        '<span class="subject-pill-name">' + esc(s.title) + '</span>' +
+        (soon ? '<small class="soon">قريبًا</small>' : '<small>' + s.questions.length + ' سؤالًا</small>') +
+        '</button>';
+    });
+    wrap.innerHTML = html;
+    wrap.hidden = false;
+  }
+
+  function switchSubject(id) {
+    var subj = state.subjects.filter(function (s) { return s.id === id && !s.comingSoon && s.questions && s.questions.length; })[0];
+    if (!subj || subj === state.subject) return;
+    state.subject = subj;
+    selectedTopicsFor(subj);
+    saveSettings();
+    renderHome();
+  }
+
+  /* ---------- معاينة حقيقية في السبّورة ---------- */
   function renderHeroPreview(subj) {
     var box = $('heroPreview');
     if (!box) return;
-    if (!hasLaws(subj) || !(subj.lawQuestions || []).length) { box.innerHTML = ''; return; }
-    var law = lawById(subj, 'coulomb') || subj.laws[0];
-    var qs = (subj.lawQuestions || []).filter(function (q) { return q.lawId === law.id; });
-    if (!qs.length) { box.innerHTML = ''; return; }
-    var q = qs.filter(function (x) { return x.id === 'law-coulomb-2'; })[0] || qs[0];
-    var opts = (q.options || []).map(function (o, i) {
-      var correct = i === q.answer;
-      return '<div class="pp-opt' + (correct ? ' is-correct' : '') + '">' +
-        '<span class="opt-letter">' + LETTERS[i] + '</span>' +
-        '<span class="opt-text">' + renderRich(o) + '</span>' +
-        (correct ? ICONS.check : '') + '</div>';
-    }).join('');
-    var caption = (law.symbols && law.symbols[0] && law.symbols[0].desc) ? law.symbols[0].desc : law.chapter;
+    /* مادة لها قوانين: صيغة قانون حقيقية + سؤال تدريب منه */
+    if (hasLaws(subj) && (subj.lawQuestions || []).length) {
+      var law = lawById(subj, 'coulomb') || subj.laws[0];
+      var qs = (subj.lawQuestions || []).filter(function (q) { return q.lawId === law.id; });
+      if (!qs.length) { box.innerHTML = ''; return; }
+      var q = qs.filter(function (x) { return x.id === 'law-coulomb-2'; })[0] || qs[0];
+      var opts = (q.options || []).map(function (o, i) {
+        var correct = i === q.answer;
+        return '<div class="pp-opt' + (correct ? ' is-correct' : '') + '">' +
+          '<span class="opt-letter">' + LETTERS[i] + '</span>' +
+          '<span class="opt-text">' + renderRich(o) + '</span>' +
+          (correct ? ICONS.check : '') + '</div>';
+      }).join('');
+      var caption = (law.symbols && law.symbols[0] && law.symbols[0].desc) ? law.symbols[0].desc : law.chapter;
+      box.innerHTML =
+        '<div class="board">' +
+          '<div class="board-top"><span class="board-label">' + esc(law.name) + '</span>' +
+            '<span class="page-tab">ص <bdi>' + esc(String(law.page)) + '</bdi></span></div>' +
+          '<div class="board-formula" dir="ltr">' + renderMath(law.formula, true) + '</div>' +
+          '<p class="board-caption">' + renderRich(caption) + '</p>' +
+        '</div>' +
+        '<div class="paper-preview">' +
+          '<div class="pp-head"><span>سؤال تدريب · ' + esc(law.name) + '</span>' +
+            '<span class="page-tab">ص <bdi>' + esc(String(q.page)) + '</bdi></span></div>' +
+          '<p class="pp-prompt">' + renderRich(q.prompt) + '</p>' +
+          '<div class="pp-options">' + opts + '</div>' +
+          '<p class="pp-answer">' + ICONS.checkCircle + 'الإجابة الصحيحة: ' + LETTERS[q.answer] + '</p>' +
+        '</div>';
+      return;
+    }
+    /* مادة بلا قوانين: اسم المادة وعدد أسئلتها على السبّورة + أول سؤال حقيقي من بنكها */
+    if (!subj.questions || !subj.questions.length) { box.innerHTML = ''; return; }
+    var all = subj.questions;
+    var fq = all.filter(function (x) { return x.image; })[0] || all[0];
+    var mathQ = isMathText(fq);
+    var body;
+    if (mathQ) {
+      var fopts = (fq.options || []).map(function (o, i) {
+        var okc = i === fq.answer;
+        return '<div class="pp-opt' + (okc ? ' is-correct' : '') + '">' +
+          '<span class="opt-letter">' + LETTERS[i] + '</span>' +
+          '<span class="opt-text">' + renderRich(o) + '</span>' +
+          (okc ? ICONS.check : '') + '</div>';
+      }).join('');
+      body = '<p class="pp-prompt">' + renderRich(fq.prompt) + '</p><div class="pp-options">' + fopts + '</div>';
+    } else {
+      body = '<div class="pp-image"><img src="' + esc(fq.image) + '" alt="سؤال من بنك ' + esc(subj.title) + '" loading="lazy"></div>';
+    }
     box.innerHTML =
       '<div class="board">' +
-        '<div class="board-top"><span class="board-label">' + esc(law.name) + '</span>' +
-          '<span class="page-tab">ص <bdi>' + esc(String(law.page)) + '</bdi></span></div>' +
-        '<div class="board-formula" dir="ltr">' + renderMath(law.formula, true) + '</div>' +
-        '<p class="board-caption">' + renderRich(caption) + '</p>' +
+        '<div class="board-top"><span class="board-label">بنك الأسئلة</span>' +
+          '<span class="page-tab">' + esc(String(all.length)) + ' سؤالًا</span></div>' +
+        '<div class="board-title">' + esc(subj.title) + '</div>' +
+        '<p class="board-caption">' + esc(subj.subtitle || '') + '</p>' +
       '</div>' +
       '<div class="paper-preview">' +
-        '<div class="pp-head"><span>سؤال تدريب · ' + esc(law.name) + '</span>' +
-          '<span class="page-tab">ص <bdi>' + esc(String(q.page)) + '</bdi></span></div>' +
-        '<p class="pp-prompt">' + renderRich(q.prompt) + '</p>' +
-        '<div class="pp-options">' + opts + '</div>' +
-        '<p class="pp-answer">' + ICONS.checkCircle + 'الإجابة الصحيحة: ' + LETTERS[q.answer] + '</p>' +
+        '<div class="pp-head"><span>سؤال من بنك ' + esc(subj.title) + '</span>' +
+          '<span class="page-tab">ص <bdi>' + esc(String(fq.page)) + '</bdi></span></div>' +
+        body +
+        '<p class="pp-answer">' + ICONS.checkCircle + 'الإجابة الصحيحة: ' + LETTERS[fq.answer] + '</p>' +
       '</div>';
   }
 
@@ -469,20 +560,28 @@
     if (!hasLaws(subj)) return;
     var laws = subj.laws;
     var qs = subj.lawQuestions || [];
-    var source = LAW_BANK.source || {};
+    var source = subj.lawSource || {};
+    var origin = lawOrigin(subj);
+    var per = laws.length ? Math.round(qs.length / laws.length) : 0;
+    var eb = $('lawsEyebrow');
+    if (eb) eb.textContent = source.eyebrow || subj.title;
+    var lt = $('lawsTitle');
+    if (lt) lt.textContent = lawsLabel(subj);
+    var ll = $('lawsLede');
+    if (ll) ll.textContent = source.lede || 'قوانين المادة بصيغها الرياضية وحدودها، ومع كل قانون ' + per + ' أسئلة تدريب نصية بحلول مختصرة.';
     var stats = $('lawHeroStats');
     if (stats) {
       stats.innerHTML =
         '<div class="hero-stat"><b>' + laws.length + '</b><span>قوانين</span></div>' +
         '<div class="hero-stat"><b>' + qs.length + '</b><span>سؤال تدريب</span></div>' +
-        '<div class="hero-stat"><b>5</b><span>أسئلة لكل قانون</span></div>';
+        '<div class="hero-stat"><b>' + per + '</b><span>أسئلة لكل قانون</span></div>';
     }
     var countEl = $('allLawsCount');
     if (countEl) countEl.textContent = '(' + qs.length + ' سؤالًا)';
     var src = $('lawsSource');
     if (src) {
-      src.innerHTML = 'المصدر: <strong>' + esc(source.label || 'كتاب الفيزياء 3-1') + '</strong> — ' +
-        esc(source.note || 'تم التحقق من الصيغ وأرقام الصفحات وفق الكتاب الرسمي.');
+      src.innerHTML = 'المصدر: <strong>' + esc(source.label || subj.title) + '</strong> — ' +
+        esc(source.note || 'تم التحقق من الصيغ وأرقام الصفحات وفق المصدر الرسمي.');
     }
     var html = '';
     laws.forEach(function (law, idx) {
@@ -502,7 +601,7 @@
         '<ul class="law-symbols">' + syms + '</ul>' +
         (law.note ? '<p class="law-note">' + renderRich(law.note) + '</p>' : '') +
         '<div class="law-card-foot">' +
-          '<span class="law-meta"><span class="verified">' + ICONS.check + 'متحقَّق من كتاب 1448</span> · ' + count + ' أسئلة</span>' +
+          '<span class="law-meta"><span class="verified">' + ICONS.check + 'متحقَّق من ' + esc(origin) + '</span> · ' + count + ' أسئلة</span>' +
           '<button type="button" class="primary-btn law-start-btn" data-law-start="' + esc(law.id) + '">تدرّب على هذا القانون</button>' +
         '</div>' +
       '</article>';
@@ -537,7 +636,7 @@
       track: track,
       scope: scope,
       scopeTitle: scopeTitle,
-      title: track === 'laws' ? ('قوانين الفيزياء · ' + (scopeTitle || 'تدريب شامل')) : subj.title,
+      title: track === 'laws' ? (lawsLabel(subj) + ' · ' + (scopeTitle || 'تدريب شامل')) : subj.title,
       mode: mode,
       items: items,
       idx: 0,
@@ -620,9 +719,9 @@
     $('progressFill').style.width = (((quiz.idx + 1) / total) * 100) + '%';
 
     var tTitle = questionTopicTitle(subj, q);
-    var uTitle = q.lawId ? 'قوانين الفيزياء' : unitOfTopic(subj, q.topic);
+    var uTitle = q.lawId ? lawsLabel(subj) : unitOfTopic(subj, q.topic);
     $('questionTopic').textContent = uTitle ? (tTitle + ' · ' + uTitle) : tTitle;
-    $('questionOrigin').textContent = (q.lawId ? 'كتاب 1448 · صفحة ' : 'الملخص · صفحة ') + q.page;
+    $('questionOrigin').textContent = (q.lawId ? (lawOrigin(subj) + ' · صفحة ') : 'الملخص · صفحة ') + q.page;
 
     var mathQ = isMathText(q);
     var qText = $('questionText'), fig = $('questionFigure'), zh = $('zoomHint');
@@ -837,7 +936,7 @@
     $('scorePct').textContent = r.pct + '%';
 
     $('resultEyebrow').textContent = quiz.track === 'laws'
-      ? ('قوانين الفيزياء · ' + (quiz.scopeTitle || 'تدريب شامل'))
+      ? (lawsLabel(quiz.subject) + ' · ' + (quiz.scopeTitle || 'تدريب شامل'))
       : (quiz.mode === 'exam' ? ('اختبار موقوت · ' + quiz.subject.title) : ('جلسة تدريب · ' + quiz.subject.title));
     var title;
     if (r.skipped === 0 && r.wrong === 0 && r.total > 0) title = 'علامة كاملة';
@@ -974,7 +1073,7 @@
     }
     body.innerHTML = state.history.map(function (h) {
       return '<div class="history-row">' +
-        '<div>' + (h.track === 'laws' ? '<span class="law-tag">قوانين الفيزياء</span> ' : '') +
+        '<div>' + (h.track === 'laws' ? '<span class="law-tag">' + esc(lawsLabel(subjectById(h.subjectId))) + '</span> ' : '') +
           '<strong>' + esc(h.subjectTitle || '') + '</strong> · <b>' + h.correct + '/' + h.total + ' (' + h.pct + '%)</b>' +
           '<small>' + fmtDate(h.ts) + ' · المدة ' + fmtClock((h.seconds || 0) * 1000) + '</small></div>' +
         '<span class="mode-tag' + (h.mode === 'exam' ? ' exam' : '') + '">' + (h.mode === 'exam' ? 'اختبار موقوت' : 'تدريب') + '</span>' +
@@ -1171,17 +1270,15 @@
     var allLaws = $('startAllLawsBtn');
     if (allLaws) allLaws.addEventListener('click', function () { startLawQuiz('all'); });
 
-    // اختيار مادة
-    $('subjectList').addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-subject]');
-      if (!b || b.disabled) return;
-      var id = b.getAttribute('data-subject');
-      var subj = state.subjects.filter(function (s) { return s.id === id && !s.comingSoon && s.questions.length; })[0];
-      if (!subj || subj === state.subject) return;
-      state.subject = subj;
-      selectedTopicsFor(subj);
-      saveSettings();
-      renderHome();
+    // اختيار مادة (شريط المواد أعلى الصفحة + لوحة «المواد المتاحة»)
+    ['subjectList', 'subjectStrip'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-subject]');
+        if (!b || b.disabled) return;
+        switchSubject(b.getAttribute('data-subject'));
+      });
     });
 
     // أزرار الاختبار
