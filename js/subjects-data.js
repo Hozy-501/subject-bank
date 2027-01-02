@@ -14,7 +14,7 @@ window.SUBJECT_BANK = {
    "units": [
     {
      "id": "u1",
-     "title": "الطاقة الحرارية والموائع",
+     "title": "حالات المادة",
      "topics": [
       "thermal",
       "fluids"
@@ -22,26 +22,58 @@ window.SUBJECT_BANK = {
     },
     {
      "id": "u2",
-     "title": "الموجات والصوت",
+     "title": "الاهتزازات والموجات",
      "topics": [
       "waves"
      ]
     },
     {
      "id": "u3",
-     "title": "الضوء والبصريات",
+     "title": "الصوت",
      "topics": [
-      "light",
-      "optics",
+      "sound"
+     ]
+    },
+    {
+     "id": "u4",
+     "title": "أساسيات الضوء",
+     "topics": [
+      "light"
+     ]
+    },
+    {
+     "id": "u5",
+     "title": "الانعكاس والمرايا",
+     "topics": [
+      "mirrors"
+     ]
+    },
+    {
+     "id": "u6",
+     "title": "الانكسار والعدسات",
+     "topics": [
+      "lenses"
+     ]
+    },
+    {
+     "id": "u7",
+     "title": "التداخل والحيود",
+     "topics": [
       "interference",
       "diffraction"
      ]
     },
     {
-     "id": "u4",
-     "title": "الكهرباء والمغناطيسية",
+     "id": "u8",
+     "title": "الكهرباء الساكنة",
      "topics": [
-      "electrostatics",
+      "electrostatics"
+     ]
+    },
+    {
+     "id": "u9",
+     "title": "المجالات الكهربائية",
+     "topics": [
       "electric_field",
       "current",
       "electric_energy",
@@ -61,15 +93,23 @@ window.SUBJECT_BANK = {
     },
     {
      "id": "waves",
-     "title": "الموجات والصوت"
+     "title": "الموجات"
+    },
+    {
+     "id": "sound",
+     "title": "الصوت"
     },
     {
      "id": "light",
      "title": "الضوء والإضاءة"
     },
     {
-     "id": "optics",
-     "title": "المرايا والعدسات"
+     "id": "mirrors",
+     "title": "الانعكاس والمرايا"
+    },
+    {
+     "id": "lenses",
+     "title": "الانكسار والعدسات"
     },
     {
      "id": "interference",
@@ -416,7 +456,7 @@ window.SUBJECT_BANK = {
      "id": "q034",
      "page": 10,
      "no": 1,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q034.jpg"
@@ -425,7 +465,7 @@ window.SUBJECT_BANK = {
      "id": "q035",
      "page": 10,
      "no": 2,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q035.jpg"
@@ -434,7 +474,7 @@ window.SUBJECT_BANK = {
      "id": "q036",
      "page": 10,
      "no": 3,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q036.jpg"
@@ -443,7 +483,7 @@ window.SUBJECT_BANK = {
      "id": "q037",
      "page": 10,
      "no": 4,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q037.jpg"
@@ -452,7 +492,7 @@ window.SUBJECT_BANK = {
      "id": "q038",
      "page": 10,
      "no": 5,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q038.jpg"
@@ -461,7 +501,7 @@ window.SUBJECT_BANK = {
      "id": "q039",
      "page": 11,
      "no": 1,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q039.jpg"
@@ -470,7 +510,7 @@ window.SUBJECT_BANK = {
      "id": "q040",
      "page": 11,
      "no": 2,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q040.jpg"
@@ -479,7 +519,7 @@ window.SUBJECT_BANK = {
      "id": "q041",
      "page": 11,
      "no": 3,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q041.jpg"
@@ -488,7 +528,7 @@ window.SUBJECT_BANK = {
      "id": "q042",
      "page": 11,
      "no": 4,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q042.jpg"
@@ -497,7 +537,7 @@ window.SUBJECT_BANK = {
      "id": "q043",
      "page": 11,
      "no": 5,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q043.jpg"
@@ -506,7 +546,7 @@ window.SUBJECT_BANK = {
      "id": "q044",
      "page": 11,
      "no": 6,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q044.jpg"
@@ -515,7 +555,7 @@ window.SUBJECT_BANK = {
      "id": "q045",
      "page": 11,
      "no": 7,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q045.jpg"
@@ -524,7 +564,7 @@ window.SUBJECT_BANK = {
      "id": "q046",
      "page": 12,
      "no": 1,
-     "topic": "waves",
+     "topic": "sound",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q046.jpg"
@@ -757,7 +797,7 @@ window.SUBJECT_BANK = {
      "id": "q181",
      "page": 16,
      "no": 1,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q181.jpg",
@@ -767,7 +807,7 @@ window.SUBJECT_BANK = {
      "id": "q182",
      "page": 16,
      "no": 2,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q182.jpg",
@@ -777,7 +817,7 @@ window.SUBJECT_BANK = {
      "id": "q063",
      "page": 16,
      "no": 3,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q063.jpg"
@@ -786,7 +826,7 @@ window.SUBJECT_BANK = {
      "id": "q064",
      "page": 16,
      "no": 4,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q064.jpg"
@@ -795,7 +835,7 @@ window.SUBJECT_BANK = {
      "id": "q065",
      "page": 16,
      "no": 5,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q065.jpg"
@@ -804,7 +844,7 @@ window.SUBJECT_BANK = {
      "id": "q183",
      "page": 16,
      "no": 6,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q183.jpg",
@@ -814,7 +854,7 @@ window.SUBJECT_BANK = {
      "id": "q066",
      "page": 16,
      "no": 7,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q066.jpg"
@@ -823,7 +863,7 @@ window.SUBJECT_BANK = {
      "id": "q067",
      "page": 16,
      "no": 8,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q067.jpg"
@@ -832,7 +872,7 @@ window.SUBJECT_BANK = {
      "id": "q184",
      "page": 16,
      "no": 9,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q184.jpg",
@@ -842,7 +882,7 @@ window.SUBJECT_BANK = {
      "id": "q185",
      "page": 17,
      "no": 1,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q185.jpg",
@@ -852,7 +892,7 @@ window.SUBJECT_BANK = {
      "id": "q068",
      "page": 17,
      "no": 2,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q068.jpg"
@@ -861,7 +901,7 @@ window.SUBJECT_BANK = {
      "id": "q186",
      "page": 17,
      "no": 3,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q186.jpg",
@@ -871,7 +911,7 @@ window.SUBJECT_BANK = {
      "id": "q069",
      "page": 17,
      "no": 4,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q069.jpg"
@@ -880,7 +920,7 @@ window.SUBJECT_BANK = {
      "id": "q070",
      "page": 17,
      "no": 5,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q070.jpg"
@@ -889,7 +929,7 @@ window.SUBJECT_BANK = {
      "id": "q071",
      "page": 17,
      "no": 6,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q071.jpg"
@@ -898,7 +938,7 @@ window.SUBJECT_BANK = {
      "id": "q072",
      "page": 17,
      "no": 7,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q072.jpg"
@@ -907,7 +947,7 @@ window.SUBJECT_BANK = {
      "id": "q073",
      "page": 17,
      "no": 8,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q073.jpg"
@@ -916,7 +956,7 @@ window.SUBJECT_BANK = {
      "id": "q074",
      "page": 17,
      "no": 9,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q074.jpg"
@@ -925,7 +965,7 @@ window.SUBJECT_BANK = {
      "id": "q075",
      "page": 18,
      "no": 1,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q075.jpg"
@@ -934,7 +974,7 @@ window.SUBJECT_BANK = {
      "id": "q187",
      "page": 18,
      "no": 2,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q187.jpg",
@@ -944,7 +984,7 @@ window.SUBJECT_BANK = {
      "id": "q163",
      "page": 18,
      "no": 3,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q163.jpg",
@@ -954,7 +994,7 @@ window.SUBJECT_BANK = {
      "id": "q076",
      "page": 18,
      "no": 4,
-     "topic": "optics",
+     "topic": "mirrors",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q076.jpg"
@@ -963,7 +1003,7 @@ window.SUBJECT_BANK = {
      "id": "q077",
      "page": 19,
      "no": 1,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q077.jpg"
@@ -972,7 +1012,7 @@ window.SUBJECT_BANK = {
      "id": "q188",
      "page": 19,
      "no": 2,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q188.jpg",
@@ -982,7 +1022,7 @@ window.SUBJECT_BANK = {
      "id": "q078",
      "page": 19,
      "no": 3,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q078.jpg"
@@ -991,7 +1031,7 @@ window.SUBJECT_BANK = {
      "id": "q189",
      "page": 19,
      "no": 4,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q189.jpg",
@@ -1001,7 +1041,7 @@ window.SUBJECT_BANK = {
      "id": "q079",
      "page": 19,
      "no": 5,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q079.jpg"
@@ -1010,7 +1050,7 @@ window.SUBJECT_BANK = {
      "id": "q190",
      "page": 19,
      "no": 6,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q190.jpg",
@@ -1020,7 +1060,7 @@ window.SUBJECT_BANK = {
      "id": "q080",
      "page": 19,
      "no": 7,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q080.jpg"
@@ -1029,7 +1069,7 @@ window.SUBJECT_BANK = {
      "id": "q191",
      "page": 20,
      "no": 1,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q191.jpg",
@@ -1039,7 +1079,7 @@ window.SUBJECT_BANK = {
      "id": "q081",
      "page": 20,
      "no": 2,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q081.jpg"
@@ -1048,7 +1088,7 @@ window.SUBJECT_BANK = {
      "id": "q192",
      "page": 20,
      "no": 3,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q192.jpg",
@@ -1058,7 +1098,7 @@ window.SUBJECT_BANK = {
      "id": "q082",
      "page": 20,
      "no": 4,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q082.jpg"
@@ -1067,7 +1107,7 @@ window.SUBJECT_BANK = {
      "id": "q083",
      "page": 20,
      "no": 5,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q083.jpg"
@@ -1076,7 +1116,7 @@ window.SUBJECT_BANK = {
      "id": "q084",
      "page": 20,
      "no": 6,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q084.jpg"
@@ -1085,7 +1125,7 @@ window.SUBJECT_BANK = {
      "id": "q085",
      "page": 20,
      "no": 7,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q085.jpg"
@@ -1094,7 +1134,7 @@ window.SUBJECT_BANK = {
      "id": "q193",
      "page": 21,
      "no": 1,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q193.jpg",
@@ -1104,7 +1144,7 @@ window.SUBJECT_BANK = {
      "id": "q194",
      "page": 21,
      "no": 2,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q194.jpg",
@@ -1114,7 +1154,7 @@ window.SUBJECT_BANK = {
      "id": "q086",
      "page": 21,
      "no": 3,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q086.jpg"
@@ -1123,7 +1163,7 @@ window.SUBJECT_BANK = {
      "id": "q087",
      "page": 21,
      "no": 4,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q087.jpg"
@@ -1132,7 +1172,7 @@ window.SUBJECT_BANK = {
      "id": "q088",
      "page": 21,
      "no": 5,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q088.jpg"
@@ -1141,7 +1181,7 @@ window.SUBJECT_BANK = {
      "id": "q089",
      "page": 21,
      "no": 6,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q089.jpg"
@@ -1150,7 +1190,7 @@ window.SUBJECT_BANK = {
      "id": "q090",
      "page": 21,
      "no": 7,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 3,
      "choices": 4,
      "image": "assets/questions/physics/q090.jpg"
@@ -1159,7 +1199,7 @@ window.SUBJECT_BANK = {
      "id": "q091",
      "page": 21,
      "no": 8,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q091.jpg"
@@ -1168,7 +1208,7 @@ window.SUBJECT_BANK = {
      "id": "q092",
      "page": 21,
      "no": 9,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q092.jpg"
@@ -1177,7 +1217,7 @@ window.SUBJECT_BANK = {
      "id": "q093",
      "page": 21,
      "no": 10,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q093.jpg"
@@ -1186,7 +1226,7 @@ window.SUBJECT_BANK = {
      "id": "q195",
      "page": 22,
      "no": 1,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q195.jpg",
@@ -1196,7 +1236,7 @@ window.SUBJECT_BANK = {
      "id": "q094",
      "page": 22,
      "no": 2,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q094.jpg"
@@ -1205,7 +1245,7 @@ window.SUBJECT_BANK = {
      "id": "q095",
      "page": 22,
      "no": 3,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q095.jpg"
@@ -1214,7 +1254,7 @@ window.SUBJECT_BANK = {
      "id": "q096",
      "page": 22,
      "no": 4,
-     "topic": "optics",
+     "topic": "lenses",
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q096.jpg"
