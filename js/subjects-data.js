@@ -74,11 +74,7 @@ window.SUBJECT_BANK = {
      "id": "u9",
      "title": "المجالات الكهربائية",
      "topics": [
-      "electric_field",
-      "current",
-      "electric_energy",
-      "circuits",
-      "magnetism"
+      "electric_field"
      ]
     }
    ],
@@ -126,22 +122,6 @@ window.SUBJECT_BANK = {
     {
      "id": "electric_field",
      "title": "المجال الكهربائي"
-    },
-    {
-     "id": "current",
-     "title": "التيار الكهربائي"
-    },
-    {
-     "id": "electric_energy",
-     "title": "الطاقة والقدرة الكهربائية"
-    },
-    {
-     "id": "circuits",
-     "title": "الدوائر الكهربائية"
-    },
-    {
-     "id": "magnetism",
-     "title": "المغناطيسية"
     }
    ],
    "questions": [
@@ -254,6 +234,16 @@ window.SUBJECT_BANK = {
      "image": "assets/questions/physics/q012.jpg"
     },
     {
+     "id": "q162",
+     "page": 12,
+     "no": 1,
+     "topic": "fluids",
+     "answer": 2,
+     "choices": 4,
+     "image": "assets/questions/physics/q162.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
      "id": "q013",
      "page": 4,
      "no": 1,
@@ -288,16 +278,6 @@ window.SUBJECT_BANK = {
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q016.jpg"
-    },
-    {
-     "id": "q162",
-     "page": 12,
-     "no": 1,
-     "topic": "fluids",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q162.jpg",
-     "origin": "أوراق العمل"
     },
     {
      "id": "q017",
@@ -808,7 +788,7 @@ window.SUBJECT_BANK = {
      "page": 16,
      "no": 2,
      "topic": "mirrors",
-     "answer": 1,
+     "answer": 0,
      "choices": 2,
      "image": "assets/questions/physics/q182.jpg",
      "origin": "أوراق العمل"
@@ -893,7 +873,7 @@ window.SUBJECT_BANK = {
      "page": 17,
      "no": 2,
      "topic": "mirrors",
-     "answer": 1,
+     "answer": 0,
      "choices": 4,
      "image": "assets/questions/physics/q068.jpg"
     },
@@ -902,7 +882,7 @@ window.SUBJECT_BANK = {
      "page": 17,
      "no": 3,
      "topic": "mirrors",
-     "answer": 0,
+     "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q186.jpg",
      "origin": "أوراق العمل"
@@ -912,7 +892,7 @@ window.SUBJECT_BANK = {
      "page": 17,
      "no": 4,
      "topic": "mirrors",
-     "answer": 1,
+     "answer": 2,
      "choices": 4,
      "image": "assets/questions/physics/q069.jpg"
     },
@@ -1258,6 +1238,106 @@ window.SUBJECT_BANK = {
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q096.jpg"
+    },
+    {
+     "id": "q233",
+     "page": 23,
+     "no": 1,
+     "topic": "interference",
+     "answer": 0,
+     "choices": 2,
+     "image": "assets/questions/physics/q233.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q234",
+     "page": 23,
+     "no": 2,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q234.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q235",
+     "page": 23,
+     "no": 3,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q235.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q236",
+     "page": 23,
+     "no": 4,
+     "topic": "interference",
+     "answer": 0,
+     "choices": 2,
+     "image": "assets/questions/physics/q236.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q237",
+     "page": 23,
+     "no": 5,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q237.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q238",
+     "page": 23,
+     "no": 6,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q238.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q239",
+     "page": 23,
+     "no": 7,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q239.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q240",
+     "page": 23,
+     "no": 8,
+     "topic": "interference",
+     "answer": 0,
+     "choices": 2,
+     "image": "assets/questions/physics/q240.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q241",
+     "page": 23,
+     "no": 9,
+     "topic": "interference",
+     "answer": 1,
+     "choices": 2,
+     "image": "assets/questions/physics/q241.jpg",
+     "origin": "أوراق العمل"
+    },
+    {
+     "id": "q242",
+     "page": 23,
+     "no": 10,
+     "topic": "interference",
+     "answer": 0,
+     "choices": 2,
+     "image": "assets/questions/physics/q242.jpg",
+     "origin": "أوراق العمل"
     },
     {
      "id": "q097",
@@ -1688,7 +1768,7 @@ window.SUBJECT_BANK = {
      "page": 27,
      "no": 7,
      "topic": "electric_field",
-     "answer": 0,
+     "answer": 1,
      "choices": 2,
      "image": "assets/questions/physics/q213.jpg",
      "origin": "أوراق العمل"
@@ -1853,456 +1933,6 @@ window.SUBJECT_BANK = {
      "answer": 1,
      "choices": 4,
      "image": "assets/questions/physics/q131.jpg"
-    },
-    {
-     "id": "q132",
-     "page": 30,
-     "no": 1,
-     "topic": "current",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q132.jpg"
-    },
-    {
-     "id": "q133",
-     "page": 30,
-     "no": 2,
-     "topic": "current",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q133.jpg"
-    },
-    {
-     "id": "q134",
-     "page": 30,
-     "no": 3,
-     "topic": "current",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q134.jpg"
-    },
-    {
-     "id": "q135",
-     "page": 30,
-     "no": 4,
-     "topic": "current",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q135.jpg"
-    },
-    {
-     "id": "q222",
-     "page": 30,
-     "no": 5,
-     "topic": "current",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q222.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q136",
-     "page": 30,
-     "no": 6,
-     "topic": "current",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q136.jpg"
-    },
-    {
-     "id": "q166",
-     "page": 30,
-     "no": 7,
-     "topic": "current",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q166.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q137",
-     "page": 30,
-     "no": 8,
-     "topic": "current",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q137.jpg"
-    },
-    {
-     "id": "q138",
-     "page": 30,
-     "no": 9,
-     "topic": "current",
-     "answer": 3,
-     "choices": 4,
-     "image": "assets/questions/physics/q138.jpg"
-    },
-    {
-     "id": "q139",
-     "page": 30,
-     "no": 10,
-     "topic": "current",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q139.jpg"
-    },
-    {
-     "id": "q140",
-     "page": 31,
-     "no": 1,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q140.jpg"
-    },
-    {
-     "id": "q223",
-     "page": 31,
-     "no": 2,
-     "topic": "electric_energy",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q223.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q141",
-     "page": 31,
-     "no": 3,
-     "topic": "electric_energy",
-     "answer": 3,
-     "choices": 4,
-     "image": "assets/questions/physics/q141.jpg"
-    },
-    {
-     "id": "q142",
-     "page": 31,
-     "no": 4,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q142.jpg"
-    },
-    {
-     "id": "q224",
-     "page": 31,
-     "no": 5,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 2,
-     "image": "assets/questions/physics/q224.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q225",
-     "page": 31,
-     "no": 6,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 2,
-     "image": "assets/questions/physics/q225.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q226",
-     "page": 31,
-     "no": 7,
-     "topic": "electric_energy",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q226.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q143",
-     "page": 31,
-     "no": 8,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q143.jpg"
-    },
-    {
-     "id": "q144",
-     "page": 31,
-     "no": 9,
-     "topic": "electric_energy",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q144.jpg"
-    },
-    {
-     "id": "q145",
-     "page": 31,
-     "no": 10,
-     "topic": "electric_energy",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q145.jpg"
-    },
-    {
-     "id": "q167",
-     "page": 32,
-     "no": 1,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q167.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q227",
-     "page": 32,
-     "no": 2,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q227.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q146",
-     "page": 33,
-     "no": 1,
-     "topic": "circuits",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q146.jpg"
-    },
-    {
-     "id": "q228",
-     "page": 33,
-     "no": 2,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q228.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q229",
-     "page": 33,
-     "no": 3,
-     "topic": "circuits",
-     "answer": 1,
-     "choices": 2,
-     "image": "assets/questions/physics/q229.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q230",
-     "page": 33,
-     "no": 4,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q230.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q231",
-     "page": 33,
-     "no": 5,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q231.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q232",
-     "page": 33,
-     "no": 6,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q232.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q168",
-     "page": 33,
-     "no": 7,
-     "topic": "circuits",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q168.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q169",
-     "page": 33,
-     "no": 8,
-     "topic": "circuits",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q169.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q147",
-     "page": 34,
-     "no": 1,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q147.jpg"
-    },
-    {
-     "id": "q170",
-     "page": 34,
-     "no": 2,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q170.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q148",
-     "page": 34,
-     "no": 3,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q148.jpg"
-    },
-    {
-     "id": "q149",
-     "page": 35,
-     "no": 1,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q149.jpg"
-    },
-    {
-     "id": "q150",
-     "page": 35,
-     "no": 2,
-     "topic": "magnetism",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q150.jpg"
-    },
-    {
-     "id": "q151",
-     "page": 36,
-     "no": 1,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q151.jpg"
-    },
-    {
-     "id": "q171",
-     "page": 36,
-     "no": 2,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 2,
-     "image": "assets/questions/physics/q171.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q152",
-     "page": 36,
-     "no": 3,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q152.jpg"
-    },
-    {
-     "id": "q153",
-     "page": 36,
-     "no": 4,
-     "topic": "magnetism",
-     "answer": 2,
-     "choices": 4,
-     "image": "assets/questions/physics/q153.jpg"
-    },
-    {
-     "id": "q154",
-     "page": 36,
-     "no": 5,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q154.jpg"
-    },
-    {
-     "id": "q155",
-     "page": 37,
-     "no": 1,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q155.jpg"
-    },
-    {
-     "id": "q156",
-     "page": 37,
-     "no": 2,
-     "topic": "magnetism",
-     "answer": 3,
-     "choices": 4,
-     "image": "assets/questions/physics/q156.jpg"
-    },
-    {
-     "id": "q157",
-     "page": 37,
-     "no": 3,
-     "topic": "magnetism",
-     "answer": 2,
-     "choices": 3,
-     "image": "assets/questions/physics/q157.jpg"
-    },
-    {
-     "id": "q158",
-     "page": 37,
-     "no": 4,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q158.jpg"
-    },
-    {
-     "id": "q172",
-     "page": 37,
-     "no": 5,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 2,
-     "image": "assets/questions/physics/q172.jpg",
-     "origin": "أوراق العمل"
-    },
-    {
-     "id": "q159",
-     "page": 38,
-     "no": 1,
-     "topic": "magnetism",
-     "answer": 1,
-     "choices": 4,
-     "image": "assets/questions/physics/q159.jpg"
-    },
-    {
-     "id": "q160",
-     "page": 38,
-     "no": 2,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q160.jpg"
-    },
-    {
-     "id": "q161",
-     "page": 38,
-     "no": 3,
-     "topic": "magnetism",
-     "answer": 0,
-     "choices": 4,
-     "image": "assets/questions/physics/q161.jpg"
     }
    ]
   },
